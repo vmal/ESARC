@@ -2,6 +2,7 @@ import { type Metadata } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
 
+import { DrawingFrame } from '@/components/DrawingFrame'
 import { JsonLd } from '@/components/JsonLd'
 import { RootLayout } from '@/components/RootLayout'
 import { isProductionDeploy, siteConfig } from '@/config/site'
@@ -23,9 +24,10 @@ const monaSans = localFont({
 
 const SITE_URL = 'https://esarc.dev'
 
-const title = 'ESARC | Applied-AI engineering in Vancouver, Canada'
+const title =
+  'ESARC | Software, AI and robotics engineering studio in Vancouver'
 const description =
-  "We don't build AI slop. We use AI to move fast. ESARC is a senior AI engineering team in Vancouver shipping production AI products for teams across North America. Agent-built, partner-reviewed."
+  'We use AI to move fast. Senior engineers make it right. ESARC is a senior engineering studio in Vancouver building software products, AI agents and robotics systems for startups and small teams across North America. Agent-built, partner-reviewed, shipped to production.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -34,6 +36,14 @@ export const metadata: Metadata = {
     default: title,
   },
   description,
+  keywords: [
+    'software engineering studio',
+    'robotics software development',
+    'AI engineering consultancy',
+    'custom software development Vancouver',
+    'AI agents',
+    'embedded software',
+  ],
   openGraph: {
     type: 'website',
     siteName: 'ESARC',
@@ -91,9 +101,9 @@ const siteJsonLd = {
       logo: `${SITE_URL}/logo.png`,
       image: `${SITE_URL}/opengraph-image`,
       email: siteConfig.contactEmail,
-      slogan: "We don't build AI slop. We use AI to move fast.",
+      slogan: 'We use AI to move fast. Senior engineers make it right.',
       description:
-        'A senior AI engineering team in Vancouver building production AI products: AI and voice agents, search and answers over your data (RAG), and evals, monitoring and cost control for existing AI. Agent-built, partner-reviewed.',
+        'A senior engineering studio in Vancouver building software products, robotics software, AI and voice agents, search over your data (RAG), and evals and monitoring for existing AI. Agent-built, partner-reviewed.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Vancouver',
@@ -107,6 +117,9 @@ const siteJsonLd = {
       founder: { '@id': VAIBHAV_ID },
       employee: [{ '@id': VAIBHAV_ID }, { '@id': BHIMESH_ID }],
       knowsAbout: [
+        'Custom software development',
+        'Robotics software',
+        'Embedded systems',
         'AI agents',
         'Voice AI agents',
         'Retrieval-augmented generation',
@@ -117,7 +130,7 @@ const siteJsonLd = {
         {
           '@type': 'Offer',
           name: 'Free 30-minute call',
-          url: siteConfig.bookingUrl,
+          url: `${SITE_URL}${siteConfig.bookingUrl}`,
           price: 0,
           priceCurrency: 'USD',
         },
@@ -151,7 +164,7 @@ const siteJsonLd = {
       '@type': 'Person',
       '@id': BHIMESH_ID,
       name: 'Bhimesh Chauhan',
-      jobTitle: 'Partner and principal AI engineer',
+      jobTitle: 'Partner and principal engineer (software, data, IoT and AI)',
       url: `${SITE_URL}/about`,
       image: `${SITE_URL}/bhimesh.jpg`,
       worksFor: { '@id': ORG_ID },
@@ -181,6 +194,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className="flex min-h-full flex-col">
         <RootLayout>{children}</RootLayout>
+        <DrawingFrame />
         {cfAnalyticsToken ? (
           <Script
             defer

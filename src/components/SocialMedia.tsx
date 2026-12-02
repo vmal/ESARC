@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
+import { isProductionDeploy } from '@/config/site'
+
 function LinkedInIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
@@ -25,14 +27,31 @@ function GitHubIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export const socialMediaProfiles = [
+/**
+ * ESARC company profiles. The URLs below are PLACEHOLDERS (TODO: owner to
+ * confirm the real company LinkedIn page and GitHub org). While `draft` is
+ * true they show on local and staging builds only, never on production, the
+ * same way draft prices and case studies are handled (isProductionDeploy).
+ * The partners' personal profiles live in src/lib/partners.ts.
+ */
+const allSocialMediaProfiles = [
   {
     title: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/mvaibhav/',
+    href: 'https://www.linkedin.com/company/esarc',
     icon: LinkedInIcon,
+    draft: true,
   },
-  { title: 'GitHub', href: 'https://github.com/vmal', icon: GitHubIcon },
+  {
+    title: 'GitHub',
+    href: 'https://github.com/esarc',
+    icon: GitHubIcon,
+    draft: true,
+  },
 ]
+
+export const socialMediaProfiles = allSocialMediaProfiles.filter(
+  (profile) => !(profile.draft && isProductionDeploy),
+)
 
 export function SocialMedia({
   className,
@@ -45,7 +64,7 @@ export function SocialMedia({
     <ul
       role="list"
       className={clsx(
-        'flex gap-x-10',
+        'flex gap-x-2',
         invert ? 'text-white' : 'text-neutral-950',
         className,
       )}
@@ -56,7 +75,7 @@ export function SocialMedia({
             href={socialMediaProfile.href}
             aria-label={socialMediaProfile.title}
             className={clsx(
-              'transition',
+              'inline-flex h-11 w-11 items-center justify-center rounded-full transition',
               invert ? 'hover:text-neutral-200' : 'hover:text-neutral-700',
             )}
           >

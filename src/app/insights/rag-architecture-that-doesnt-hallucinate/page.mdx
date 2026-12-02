@@ -1,0 +1,156 @@
+import imageVaibhav from '@/images/team/vaibhav.jpg'
+
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: "RAG architecture that doesn't hallucinate",
+  description:
+    'A practical RAG architecture: chunking by structure, hybrid retrieval, reranking, citations tied to passages, refusals and evals that locate failures.',
+  author: {
+    name: 'Vaibhav Malhotra',
+    role: 'Founder and principal AI engineer, ESARC',
+    image: { src: imageVaibhav },
+    id: 'https://esarc.dev/about#vaibhav',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/rag-architecture-that-doesnt-hallucinate' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/rag-architecture-that-doesnt-hallucinate',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+Retrieval-augmented generation (RAG) hallucinates when the model is asked to answer without the right passage in front of it, or is allowed to ignore the passage it was given. You cannot prompt your way out of that. We recommend fixing it in the pipeline: chunk documents by structure, retrieve with keyword and vector search together, rerank, hand the model only the evidence, require citations to specific passages, let the system refuse when evidence is missing, and measure retrieval and generation separately with evals. Hallucination can be reduced a long way but not eliminated, so high-stakes answers keep a human in the loop.
+
+Our [RAG and enterprise search](/solutions/rag-and-enterprise-search) page covers how we build it, and our note on [when RAG produces ROI](/insights/rag-internal-search-roi) covers the business case.
+
+## The pipeline
+
+```text
+ documents --> parse --> chunk --> embed + index (vector + keyword)
+                                          |
+ question --> rewrite --> retrieve (hybrid) --> rerank --> top passages
+                                                              |
+                          answer with citations <-- generate <-+
+                                   |
+                    no supporting passage? --> "I don't know"
+```
+
+Most RAG failures trace to the first half of this diagram, retrieval, not the model. Treat it as a search problem first and a language problem second.
+
+## Parsing and chunking
+
+Garbage in, garbage out starts here. PDFs, slide decks and scanned documents lose headings, tables and reading order when you extract text naively. Check the parsed output with your own eyes on a sample of real documents.
+
+We recommend chunking by structure rather than by a fixed character count:
+
+- Split along headings, sections, list items and table rows so each chunk is a coherent unit.
+- Keep chunks small enough to be specific and large enough to be understood alone. A chunk that says "it increased after that" without a subject is useless.
+- Prepend context: document title, section path and date. This helps both retrieval and the model.
+- Store metadata with each chunk: source, author, date, access permissions and document version.
+- Overlap neighbouring chunks modestly if answers often span boundaries, and keep a pointer to the previous and next chunk so you can expand context at query time.
+
+There is no universal best chunk size. Choose it by running your eval set, not by copying a number from a tutorial.
+
+## Retrieval
+
+Vector search finds meaning but can miss exact terms such as part numbers, names and error codes. Keyword search (BM25 and similar) finds exact terms but misses paraphrase. They fail differently, so combine them: run both, merge the candidate lists, and let a reranker decide.
+
+Other retrieval habits that pay off:
+
+- **Query rewriting.** Turn a chatty or follow-up question into a standalone search query.
+- **Metadata filters.** Filter by date, product or customer before ranking, not after.
+- **Permission-aware retrieval.** Filter by what the asking user may see at retrieval time. Filtering after generation leaks.
+- **Right-sized candidate sets.** Retrieve a generous candidate list (tens), then narrow it.
+
+For a modest corpus, search inside your existing Postgres can be enough. A dedicated vector store earns its place on volume, latency or features you need, not by default.
+
+## Reranking
+
+A reranker is a model that reads the question together with each candidate passage and scores relevance. It is slower than the first-pass search, so it runs on the shortlist only. It is often a high-leverage addition to a basic RAG system because first-pass ordering is rough. Test it on your data rather than assuming: add it, run the evals, keep it if the retrieval metrics move.
+
+## Generation: constrain the model
+
+Give the model the question and the selected passages, each with an identifier, and instruct it to:
+
+1. Answer only from the passages provided.
+2. Cite the identifier of every passage it relies on.
+3. Say that the sources do not contain the answer when that is the case.
+
+Prompts alone are not a guarantee, so verify in code. Check that every citation refers to a passage that was actually supplied. Optionally check that quoted text appears in the cited passage. Reject or regenerate answers that fail.
+
+## Citations are a contract
+
+A citation should link to the exact passage, not just the document, so a reader can verify in one click. This changes user behaviour as much as model behaviour: people trust answers they can check, and they report errors they can trace. If a claim has no supporting passage, the system should not make it.
+
+## Refusal and fallbacks
+
+The most valuable behaviour of a RAG system is saying "I don't know". Set a retrieval confidence threshold, below which the system declines and offers to search differently or route to a person. Track the refusal rate: too low suggests the model is guessing, too high suggests retrieval is weak.
+
+## Evals: measure retrieval and generation separately
+
+If you only grade the final answer, you cannot tell which half failed. Build an eval set from real questions, with the passage or document that should answer each one.
+
+| Question | What it tells you |
+| --- | --- |
+| Was the right passage in the retrieved set? | Retrieval recall |
+| Was it ranked near the top after reranking? | Reranker quality |
+| Did the answer use only retrieved evidence? | Groundedness |
+| Do the citations support the claims? | Citation accuracy |
+| Did it refuse when no passage supported an answer? | Refusal behaviour |
+
+Include questions that have no answer in the corpus. Without them you will never test refusal. Run the set in CI so that a chunking, model or prompt change is checked before it ships. Model-graded checks can help with groundedness; keep a sample of human-reviewed cases to check the grader itself. Our note on the [ROI of an eval harness](/insights/eval-harness-roi) explains why this repays the effort.
+
+## Production concerns
+
+- **Freshness.** Re-index when sources change, and store versions so you can say which version an answer used.
+- **Tracing.** Log the query, retrieved passages, scores and final answer for every request, so failures are debuggable.
+- **Feedback.** A thumbs-down with the trace attached is the best source of new eval cases.
+- **Cost and latency.** Cache embeddings, cap context size and set per-request limits.
+
+The data feeding retrieval matters as much as the retrieval code; see [data platforms for small teams](/insights/data-platform-for-small-teams).
+
+## What we'd do
+
+1. Collect a set of real questions with known source passages before building anything.
+2. Inspect parsed documents by hand and fix parsing first.
+3. Chunk by structure, with titles and metadata attached.
+4. Use hybrid retrieval and add a reranker, then test whether it helps.
+5. Require citations to passages and validate them in code.
+6. Build the refusal path and include unanswerable questions in the evals.
+7. Put the evals in CI and trace every production query.
+
+## FAQ
+
+### Does a bigger context window remove the need for retrieval?
+
+No. Long contexts cost more, add latency and still dilute attention. Retrieval narrows the evidence and lets you cite it.
+
+### Should I fine-tune instead?
+
+Fine-tuning changes style and behaviour; it is a poor way to add facts that change. Use retrieval for knowledge and consider fine-tuning only for consistent format or tone.
+
+### Do I need a vector database?
+
+Not always. Decide by corpus size, latency needs and your team's operational capacity.
+
+### Can RAG be made fully accurate?
+
+No system is. Design for graceful failure: citations, refusals and human review for consequential answers.
+
+## Work with us
+
+ESARC builds RAG and search over company data with citations and evals. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

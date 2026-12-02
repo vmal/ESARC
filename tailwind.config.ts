@@ -27,24 +27,32 @@ export default {
         // neutral-500 is darkened from #737373 so small grey text passes AA
         // (4.5:1) on paper.
         neutral: { 500: '#525252', 950: '#1A1D29' },
-        paper: '#F2F3EF',
-        blueprint: '#DCE0FF',
+        paper: '#F4F1EA',
+        blueprint: '#F6E3D6',
         // Darker than Radix red9 so small red text passes AA on paper.
         redline: '#C2292E',
         accent: {
-          DEFAULT: '#2C39FF',
-          50: '#EEF0FF',
-          100: '#DCE0FF',
-          200: '#B8C1FF',
-          300: '#94A2FF',
-          400: '#7083FF',
-          500: '#2C39FF',
-          600: '#1F29D9',
-          700: '#161DA6',
-          800: '#0E1373',
-          900: '#070940',
+          DEFAULT: '#C93C0A',
+          50: '#FFF3EC',
+          100: '#FFE3D4',
+          200: '#FFC4A8',
+          300: '#FF9B70',
+          400: '#FF7A45',
+          500: '#FF5A1F',
+          600: '#E04A12',
+          700: '#C93C0A',
+          800: '#9A2D06',
+          900: '#5E1A03',
         },
       },
+      keyframes: {
+        orbit: { to: { transform: 'rotate(360deg)' } },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: { marquee: 'marquee 40s linear infinite' },
       fontFamily: {
         sans: ['var(--font-mona-sans)', ...defaultTheme.fontFamily.sans],
         display: [

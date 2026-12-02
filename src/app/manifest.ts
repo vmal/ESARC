@@ -4,10 +4,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'ESARC',
     short_name: 'ESARC',
-    description: "We don't build AI slop. We use AI to move fast.",
+    description: 'We use AI to move fast. Senior engineers make it right.',
     start_url: '/',
     display: 'browser',
-    background_color: '#F2F3EF',
+    background_color: '#F4F1EA',
     theme_color: '#1A1D29',
     icons: [
       { src: '/favicon.ico', sizes: 'any', type: 'image/x-icon' },

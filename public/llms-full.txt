@@ -1,10 +1,10 @@
 # ESARC: full site summary for LLMs
 
-> We don't build AI slop. We use AI to move fast. ESARC is a senior AI engineering team in Vancouver, Canada, building production AI products for startups and small teams across North America. Agent-built, partner-reviewed.
+> We use AI to move fast. Senior engineers make it right. ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building production software, AI and device products for startups and small teams across North America. Agent-built, partner-reviewed.
 
 Site: https://esarc.dev
 Contact: vaibhav@esarc.dev
-Last updated: 2026-10-19
+Last updated: 2026-11-02
 
 ---
 
@@ -14,7 +14,7 @@ URL: https://esarc.dev/about
 ESARC is led by its partners:
 
 - Vaibhav Malhotra, founder, partner and principal AI engineer. He has built production systems at Meta and Amazon and for startups including Stuf Storage, Springhouse, MyMethod and Scrubs Co-Pilot: voice agents, RAG over clinical notes, agent memory, backends and eval loops. LinkedIn: https://www.linkedin.com/in/mvaibhav/
-- Bhimesh Chauhan, partner and principal AI engineer. He co-founded Scrubs Co-Pilot and has built AI products, RAG systems and data infrastructure for startups and scale-ups. He leads the build of Wrangle, a consumer travel app ESARC is building from zero. LinkedIn: https://www.linkedin.com/in/bhimeshchauhan/
+- Bhimesh Chauhan, partner and principal engineer. Electrical engineering degree (Iowa State). He co-founded Scrubs Co-Pilot, led an IoT and cloud platform for hundreds of smart kiosks at KitchenMate / MicroMart (Modbus RS485 hardware integration, telemetry and control, PCI payments), led AI data pipelines at BenchSci, built personalization and NLP at Preply, partner integrations at DataRobot, and an aeroponics control and monitoring app with growth-prediction models at Nebullam. He leads the build of Wrangle, a consumer travel app ESARC is building from zero. LinkedIn: https://www.linkedin.com/in/bhimeshchauhan/
 
 How we work: agent-built, partner-reviewed. AI agents draft, test and check the work in parallel. A senior partner sets direction, reads every diff and owns the call. Nothing merges until a partner has reviewed it. The result is a production system you can run, not a vibe-coded prototype.
 
@@ -25,6 +25,8 @@ Where we are: Vancouver, Canada, on Pacific time. We work remotely with clients 
 ## What we build
 URL: https://esarc.dev/
 
+- Software products, web and mobile: full-stack apps, APIs and data platforms from zero to production.
+- Robotics, IoT and embedded-adjacent software: device telemetry, remote control, fleet monitoring and hardware integration (for example Modbus RS485).
 - AI agents and voice agents: agents that use your tools to finish real tasks, and voice agents that answer the phone, qualify leads and book appointments.
 - Search and answers over your data (RAG): answers drawn from your own documents and databases, with citations.
 - Making existing AI reliable: evals that catch regressions before release, tracing in production, and cost control.
@@ -72,6 +74,22 @@ ESARC is based in Vancouver and works remotely with clients across North America
 
 ---
 
+## Solutions
+URL: https://esarc.dev/solutions
+
+Each solution page covers who it is for, the problem, what we build, our architecture approach, how an engagement runs, proof, and an FAQ.
+
+- Custom software development (https://esarc.dev/solutions/custom-software-development): Web applications, APIs, internal tools, and migrations or rescues. Modular monolith first, tests and CI from day one, observability before launch. Proof: Wrangle and Springhouse.
+- Mobile app development (https://esarc.dev/solutions/mobile-app-development): React Native by default, native Android and iOS where the platform demands it, plus the API, sync layer and release engineering. Proof: Wrangle (Expo and React Native app, NestJS API, Python AI photo pipeline).
+- IoT and robotics software (https://esarc.dev/solutions/iot-and-robotics-software): Telemetry and control services (including Modbus RS485 integration), fleet monitoring, companion apps. Real-time control stays on the device; edge buffering, idempotent ingest, per-device identity. Background: Bhimesh Chauhan studied electrical engineering, led an IoT and cloud platform for hundreds of real-time smart kiosks at KitchenMate / MicroMart (Modbus RS485 telemetry, control and fault handling, PCI payment certification), and earlier built an Android app to remotely control and monitor aeroponics firmware with a plant-growth prediction model at Nebullam.
+- AI agents and voice agents (https://esarc.dev/solutions/ai-agents-and-voice-agents): Tool-using agents, voice agents, evals and release gates, monitoring and cost control. Proof: Stuf Storage Sidney, MyMethod, Meta Superintelligence Labs.
+- Data platforms (https://esarc.dev/solutions/data-platforms): Ingest pipelines, storage and layered modelling, serving layers, lineage and quality checks, for small teams. Proof: Amazon shipping cost path work.
+- RAG and enterprise search (https://esarc.dev/solutions/rag-and-enterprise-search): Ingestion and indexing, hybrid retrieval and reranking, answers with citations, retrieval and answer evals. Proof: Scrubs Co-Pilot.
+
+Pricing for every solution is the same published ladder: discovery week $2,500 (credited to the sprint), 4-week pilot sprint $18K-$24K, 6-week MVP sprint $32K-$45K, retainers $5K, $11K or $19K per month.
+
+---
+
 ## Selected work
 URL: https://esarc.dev/work
 
@@ -96,10 +114,35 @@ URL: https://esarc.dev/insights
 - How do voice agents earn ROI in real operations? https://esarc.dev/insights/voice-agent-roi
 - What is the ROI of an AI eval harness? https://esarc.dev/insights/eval-harness-roi
 - Should you hire an AI engineer or use an AI consultancy? https://esarc.dev/insights/ai-consultancy-vs-hiring
+- IoT telemetry pipeline architecture, Modbus to cloud https://esarc.dev/insights/iot-telemetry-pipeline-architecture
+- Agent-built, partner-reviewed engineering with AI https://esarc.dev/insights/agent-built-partner-reviewed
+- Modular monolith first: first-version architecture https://esarc.dev/insights/modular-monolith-first-version-architecture
+- How much does custom software cost? https://esarc.dev/insights/how-much-does-custom-software-cost
+- RAG architecture that doesn't hallucinate https://esarc.dev/insights/rag-architecture-that-doesnt-hallucinate
+- Mobile app architecture: React Native, offline-first https://esarc.dev/insights/mobile-app-architecture-offline-first
+- A data platform for small teams https://esarc.dev/insights/data-platform-for-small-teams
+- Robotics and embedded software architecture https://esarc.dev/insights/robotics-embedded-software-architecture
 
 ---
 
 ## Contact
 URL: https://esarc.dev/contact
 
-Book a free 30-minute call, send a note through the contact form, or email vaibhav@esarc.dev. A partner reads every message. We reply within one business day.
+Book a free 30-minute call at https://esarc.dev/book, send a note through the contact form, or email vaibhav@esarc.dev. A partner reads every message. We reply within one business day.
+
+---
+
+## Frequently asked questions
+URL: https://esarc.dev/
+
+Q: What does ESARC do?
+A: ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building software products, device and IoT software, AI agents and voice agents, search over company data (RAG), and evals and monitoring, for startups and small teams across North America.
+
+Q: Is ESARC an AI software development agency?
+A: Yes. Two senior partners lead every project; AI agents write code in parallel and a partner reviews every change before it ships.
+
+Q: Does ESARC build robotics or IoT software?
+A: Yes. See Bhimesh Chauhan's background above: electrical engineering, a smart-kiosk IoT platform with Modbus RS485 integration, and aeroponics firmware monitoring.
+
+Q: How much does ESARC cost?
+A: Free 30-minute call; discovery week $2,500 (credited to the sprint); 4-week pilot $18K-$24K; 6-week MVP $32K-$45K; retainer $5K-$19K per month.

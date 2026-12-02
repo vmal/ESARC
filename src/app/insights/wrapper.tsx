@@ -33,20 +33,25 @@ export default async function BlogArticleWrapper({
     headline: article.title,
     description: article.description,
     datePublished,
-    author: {
-      '@type': 'Person',
-      name: article.author.name,
-      url: 'https://esarc.dev/about',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'ESARC',
-      url: 'https://esarc.dev',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://esarc.dev/favicon.ico',
-      },
-    },
+    ...(article.dateModified && { dateModified: article.dateModified }),
+    author: article.author.id
+      ? { '@id': article.author.id }
+      : {
+          '@type': 'Person',
+          name: article.author.name,
+          url: 'https://esarc.dev/about',
+        },
+    publisher: article.author.id
+      ? { '@id': 'https://esarc.dev/#org' }
+      : {
+          '@type': 'Organization',
+          name: 'ESARC',
+          url: 'https://esarc.dev',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://esarc.dev/favicon.ico',
+          },
+        },
     mainEntityOfPage: `https://esarc.dev${href}`,
     url: `https://esarc.dev${href}`,
   }
@@ -55,9 +60,24 @@ export default async function BlogArticleWrapper({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://esarc.dev' },
-      { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://esarc.dev/insights' },
-      { '@type': 'ListItem', position: 3, name: article.title, item: `https://esarc.dev${href}` },
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://esarc.dev',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Insights',
+        item: 'https://esarc.dev/insights',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.title,
+        item: `https://esarc.dev${href}`,
+      },
     ],
   }
 
@@ -68,6 +88,13 @@ export default async function BlogArticleWrapper({
       <Container as="article" className="mt-24 sm:mt-32 lg:mt-40">
         <FadeIn>
           <header className="mx-auto flex max-w-5xl flex-col text-center">
+            <p
+              aria-hidden="true"
+              className="order-first mb-4 flex items-center justify-center gap-3 font-condensed text-sm font-semibold uppercase tracking-wide text-accent"
+            >
+              <span className="h-px w-8 bg-current" />
+              Sheet &mdash; Insights
+            </p>
             <h1 className="mt-6 font-display text-5xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-6xl">
               {article.title}
             </h1>

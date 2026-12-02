@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { RevealText } from '@/components/RevealText'
 
 export function PageIntro({
   eyebrow,
@@ -19,7 +20,14 @@ export function PageIntro({
     >
       <div>
         <h1>
-          <span className="block font-display text-base font-semibold text-neutral-950">
+          <span
+            className={clsx(
+              'flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-wide text-accent',
+              centered && 'justify-center',
+            )}
+          >
+            <span aria-hidden="true" className="h-px w-8 bg-current" />
+            <span aria-hidden="true">Sheet &mdash;</span>
             {eyebrow}
           </span>
           <span className="sr-only"> - </span>
@@ -29,7 +37,7 @@ export function PageIntro({
               centered && 'mx-auto',
             )}
           >
-            {title}
+            <RevealText text={title} immediate />
           </span>
         </h1>
         <div

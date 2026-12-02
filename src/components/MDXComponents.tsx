@@ -32,6 +32,10 @@ export const MDXComponents = {
       </div>
     )
   },
+  // Scrollable code must be keyboard-reachable (WCAG 2.1.1).
+  pre: function Pre(props: React.ComponentPropsWithoutRef<'pre'>) {
+    return <pre tabIndex={0} {...props} />
+  },
   StatList({
     className,
     ...props
@@ -47,6 +51,10 @@ export const MDXComponents = {
   }: React.ComponentPropsWithoutRef<'table'>) {
     return (
       <div
+        // Scrolls sideways on phones, so keyboard users must be able to focus it.
+        tabIndex={0}
+        role="region"
+        aria-label="Table, scrollable"
         className={clsx(
           'my-10 max-sm:-mx-6 max-sm:flex max-sm:overflow-x-auto',
           className,

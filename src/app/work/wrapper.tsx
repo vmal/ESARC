@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { CompanyLogo } from '@/components/CompanyLogo'
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
@@ -74,28 +74,28 @@ export default async function CaseStudyLayout({
   return (
     <>
       <JsonLd data={caseStudyJsonLd} />
-      <article className="mt-24 sm:mt-32 lg:mt-40">
+      <article>
         <header>
           <PageIntro eyebrow="Case Study" title={caseStudy.title} centered>
             <p>{caseStudy.description}</p>
           </PageIntro>
 
           <FadeIn>
-            <div className="mt-24 border-t border-neutral-200 bg-white/50 sm:mt-32 lg:mt-40">
+            <div className="mt-24 sm:mt-32 lg:mt-40">
               <Container>
-                <div className="mx-auto max-w-5xl">
-                  <dl className="-mx-6 grid grid-cols-1 text-sm text-neutral-950 sm:mx-0 sm:grid-cols-2 lg:grid-cols-3">
-                    <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-neutral-950/5">
+                  <dl className="grid grid-cols-1 text-sm text-neutral-950 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                       <dt className="font-semibold">Client</dt>
                       <dd>{caseStudy.client}</dd>
                     </div>
                     {caseStudy.sector && (
-                      <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                      <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                         <dt className="font-semibold">Sector</dt>
                         <dd>{caseStudy.sector}</dd>
                       </div>
                     )}
-                    <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                    <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                       <dt className="font-semibold">Year</dt>
                       <dd>
                         <time dateTime={caseStudy.date.split('-')[0]}>
@@ -104,17 +104,17 @@ export default async function CaseStudyLayout({
                       </dd>
                     </div>
                     {caseStudy.length && (
-                      <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                      <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                         <dt className="font-semibold">Engagement</dt>
                         <dd>{caseStudy.length}</dd>
                       </div>
                     )}
-                    <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                    <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                       <dt className="font-semibold">Stack</dt>
                       <dd>{caseStudy.service}</dd>
                     </div>
                     {caseStudy.metric && (
-                      <div className="border-t border-neutral-200 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
+                      <div className="border-t border-neutral-950/10 px-6 py-4 first:border-t-0 sm:border-l sm:border-t-0">
                         <dt className="font-semibold">Headline</dt>
                         <dd>{caseStudy.metric}</dd>
                       </div>
@@ -124,14 +124,11 @@ export default async function CaseStudyLayout({
               </Container>
             </div>
 
-            <div className="border-y border-neutral-200 bg-neutral-100">
+            <div className="mx-3 mt-8 rounded-[2.5rem] bg-blueprint sm:mx-6">
               <div className="mx-auto flex max-w-[76rem] items-center justify-center px-6 py-12 sm:py-16">
-                <Image
-                  src={caseStudy.logo}
-                  alt={caseStudy.client}
-                  sizes="20rem"
-                  className="h-12 w-auto max-w-[16rem] object-contain brightness-0 sm:h-16"
-                  priority
+                <CompanyLogo
+                  name={caseStudy.client}
+                  className="[--u:2rem] sm:[--u:2.5rem]"
                 />
               </div>
             </div>
@@ -146,7 +143,7 @@ export default async function CaseStudyLayout({
 
         <Container className="mt-24 sm:mt-32 lg:mt-40">
           <FadeIn>
-            <div className="rounded-4xl border border-neutral-950/10 p-8 sm:p-12">
+            <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-neutral-950/5 sm:p-12">
               <h2 className="font-display text-2xl font-semibold text-neutral-950 [text-wrap:balance] sm:text-3xl">
                 Want this kind of work for your team?
               </h2>

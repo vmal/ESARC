@@ -5,23 +5,26 @@ import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { JsonLd } from '@/components/JsonLd'
 import { PageIntro } from '@/components/PageIntro'
+import { SectionHeader } from '@/components/home/SectionHeader'
 
 const description =
-  'ESARC is a senior AI engineering team in Vancouver working with US and Canadian teams. USD invoicing, Pacific time, a standard MSA, and SR&ED where the work qualifies.'
+  'ESARC is a senior software, AI and robotics engineering studio in Vancouver working with US and Canadian teams. USD invoicing, Pacific time, a standard MSA, and SR&ED where the work qualifies.'
 
 export const metadata: Metadata = {
-  title: 'Canadian AI engineering for US teams',
+  title: 'Canadian software, AI and robotics engineering for US teams',
   description,
   alternates: { canonical: '/canada' },
   openGraph: {
     type: 'website',
     url: '/canada',
-    title: 'Canadian AI engineering for US teams | ESARC',
+    title:
+      'Canadian software, AI and robotics engineering for US teams | ESARC',
     description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Canadian AI engineering for US teams | ESARC',
+    title:
+      'Canadian software, AI and robotics engineering for US teams | ESARC',
     description,
   },
 }
@@ -58,16 +61,16 @@ function Reasons() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="max-w-2xl font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
-          Why US teams work with us from Canada
-        </h2>
+        <SectionHeader
+          title="Why US teams work with us from Canada"
+          sheet="01"
+        />
       </FadeIn>
-      <FadeInStagger className="mt-16 grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-2">
+      <FadeInStagger className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {reasons.map((r) => (
-          <FadeIn key={r.eyebrow}>
-            <div className="relative border-t border-neutral-950/10 pt-8">
-              <span className="absolute -top-px left-0 h-px w-12 bg-accent" />
-              <p className="font-mono text-sm font-semibold tracking-wider text-accent">
+          <FadeIn key={r.eyebrow} className="h-full">
+            <div className="h-full rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 sm:p-8">
+              <p className="font-condensed text-sm font-semibold text-accent">
                 {r.eyebrow}
               </p>
               <h3 className="mt-4 font-display text-2xl font-semibold text-neutral-950">
@@ -105,7 +108,8 @@ const details = [
   },
   {
     label: 'Where we’ve shipped',
-    value: 'Meta, Amazon, McGraw Hill, and startups like Stuf Storage and Scrubs Co-Pilot.',
+    value:
+      'Meta, Amazon, McGraw Hill, and startups like Stuf Storage and Scrubs Co-Pilot.',
   },
 ]
 
@@ -113,20 +117,19 @@ function Details() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="max-w-2xl font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
-          The practical details
-        </h2>
+        <SectionHeader title="The practical details" sheet="02" />
       </FadeIn>
       <FadeInStagger className="mt-12">
-        <dl className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {details.map((d) => (
-            <FadeIn key={d.label}>
-              <div className="border-t border-neutral-950/10 pt-6">
-                <dt className="font-mono text-xs uppercase tracking-wider text-accent">
-                  {d.label}
-                </dt>
-                <dd className="mt-3 text-base text-neutral-700">{d.value}</dd>
-              </div>
+            <FadeIn
+              key={d.label}
+              className="h-full rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5"
+            >
+              <dt className="font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
+                {d.label}
+              </dt>
+              <dd className="mt-3 text-base text-neutral-700">{d.value}</dd>
             </FadeIn>
           ))}
         </dl>
@@ -138,8 +141,9 @@ function Details() {
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  serviceType: 'AI engineering from Canada for US companies',
-  name: 'ESARC Canadian AI engineering',
+  serviceType:
+    'Software, AI and robotics engineering from Canada for US companies',
+  name: 'ESARC Canadian engineering studio',
   description,
   provider: { '@id': 'https://esarc.dev/#org' },
   areaServed: [
@@ -173,11 +177,14 @@ export default function CanadaPage() {
     <>
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <PageIntro eyebrow="Canada" title="A Canadian AI team for US companies.">
+      <PageIntro
+        eyebrow="Canada"
+        title="A Canadian engineering team for US companies."
+      >
         <p>
-          ESARC is a senior AI engineering team in Vancouver. We work remotely with
-          clients across North America, invoice in USD, and keep your working
-          hours.
+          ESARC is a senior software, AI and robotics engineering studio in
+          Vancouver. We work remotely with clients across North America, invoice
+          in USD, and keep your working hours.
         </p>
       </PageIntro>
 

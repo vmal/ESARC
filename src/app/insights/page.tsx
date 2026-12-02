@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Border } from '@/components/Border'
 import { Button } from '@/components/Button'
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
@@ -36,8 +35,18 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://esarc.dev' },
-    { '@type': 'ListItem', position: 2, name: 'Insights', item: 'https://esarc.dev/insights' },
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://esarc.dev',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Insights',
+      item: 'https://esarc.dev/insights',
+    },
   ],
 }
 
@@ -56,11 +65,11 @@ export default async function Insights() {
       </PageIntro>
 
       <Container className="mt-24 sm:mt-32 lg:mt-40">
-        <div className="space-y-24 lg:space-y-32">
+        <div className="space-y-8 sm:space-y-10">
           {articles.map((article) => (
             <FadeIn key={article.href}>
               <article>
-                <Border className="pt-16">
+                <div className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 sm:p-10">
                   <div className="relative lg:-mx-4 lg:flex lg:justify-end">
                     <div className="pt-10 lg:w-2/3 lg:flex-none lg:px-4 lg:pt-0">
                       <h2 className="font-display text-2xl font-semibold text-neutral-950">
@@ -98,7 +107,7 @@ export default async function Insights() {
                       </Button>
                     </div>
                   </div>
-                </Border>
+                </div>
               </article>
             </FadeIn>
           ))}

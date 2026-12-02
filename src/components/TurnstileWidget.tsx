@@ -36,6 +36,7 @@ export function TurnstileWidget({
       sitekey: siteKey,
       appearance: 'interaction-only',
       action: 'contact',
+      language: 'en',
     })
   }, [siteKey])
 
@@ -56,7 +57,12 @@ export function TurnstileWidget({
         strategy="afterInteractive"
         onReady={render}
       />
-      <div ref={ref} className={className} />
+      <div
+        ref={ref}
+        role="group"
+        aria-label="Human verification"
+        className={className}
+      />
     </>
   )
 }

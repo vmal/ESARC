@@ -23,10 +23,25 @@ export function FadeIn({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
+        // Same on server and client (no hydration mismatch); reduced motion
+        // gets an instant transition, and base.css shows it at once.
+        hidden: { opacity: 0, y: 14 },
         visible: { opacity: 1, y: 0 },
       }}
-      transition={{ duration: 0.5 }}
+      // Short, firm spring on y with a hair of overshoot; opacity just fades.
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : {
+              default: {
+                type: 'spring',
+                stiffness: 420,
+                damping: 26,
+                mass: 0.7,
+              },
+              opacity: { duration: 0.25 },
+            }
+      }
       {...(isInStaggerGroup
         ? {}
         : {
@@ -49,7 +64,7 @@ export function FadeInStagger({
         initial="hidden"
         whileInView="visible"
         viewport={viewport}
-        transition={{ staggerChildren: faster ? 0.12 : 0.2 }}
+        transition={{ staggerChildren: faster ? 0.07 : 0.12 }}
         {...props}
       />
     </FadeInStaggerContext.Provider>

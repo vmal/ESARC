@@ -1,0 +1,133 @@
+import imageVaibhav from '@/images/team/vaibhav.jpg'
+
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'How much does custom software cost?',
+  description:
+    'What sets the price of custom software, how to scope a first version, and the published ESARC prices for discovery, pilot, MVP and retainer work.',
+  author: {
+    name: 'Vaibhav Malhotra',
+    role: 'Founder and principal AI engineer, ESARC',
+    image: { src: imageVaibhav },
+    id: 'https://esarc.dev/about#vaibhav',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/how-much-does-custom-software-cost' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/how-much-does-custom-software-cost',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+Custom software cost is driven by scope, integrations, the number of user roles, how much has to be right on day one (security, compliance, uptime) and how many unknowns remain. It is not driven mainly by the number of screens. The way to get a reliable number is to spend a small amount first on a written spec and a quote. ESARC's published prices are on our [services page](/services): a discovery week for $2,500 (credited to your sprint), a four-week pilot sprint for $18K-$24K, a six-week MVP sprint for $32K-$45K, and monthly retainers at $5K, $11K or $19K. Anything beyond that is a project-specific quote after discovery, and we will not guess a figure in a blog post.
+
+This note is general guidance. For how we approach builds, see our [custom software development](/solutions/custom-software-development) page.
+
+## Why a single number is hard
+
+"How much for an app?" is like asking how much for a building. The honest answer is a set of questions. Two apps with the same screens can differ several times over in cost, because the screens are the visible part and most of the work sits underneath.
+
+## The cost drivers
+
+| Driver | Why it moves the price |
+| --- | --- |
+| Scope clarity | Vague scope means the estimate is a guess. Unknowns become change requests. |
+| User roles and permissions | Each role adds screens, rules and test cases. Multi-tenant products add isolation requirements. |
+| Integrations | Every third-party system (payments, accounting, CRM, hardware) has its own quirks, rate limits and failure modes. |
+| Data migration | Moving messy existing data is often the hidden cost. |
+| Platforms | Web only, web plus iOS and Android, and device software are different efforts. |
+| Real-time and offline | Live updates and offline sync need more design than request-response screens. |
+| Security and compliance | Payments, health data and audits add controls and evidence. |
+| AI features | Models need evals, monitoring and cost control, not just an API call. |
+| Quality bar | Test coverage, accessibility, performance targets and documentation. |
+| Timeline | Compressing a schedule means parallel work and more coordination. |
+
+### Scope clarity
+
+This is the biggest lever and the cheapest to fix. A written spec, with the user journeys, the data involved and the definition of done, turns "somewhere between small and enormous" into a number. It is also the most common thing missing.
+
+### Integrations
+
+An integration looks like a day of work on the vendor's marketing page. In practice you handle authentication, pagination, rate limits, webhooks that arrive twice, sandbox data that differs from production, and the vendor changing their API. List every integration before you ask for a price.
+
+### What you do not pay for linearly
+
+Screens, buttons and forms are comparatively cheap, especially with modern component libraries. Cost concentrates in data modelling, permissions, integrations, edge cases and the operational work of running the thing.
+
+## Fixed price, time and materials, or retainer
+
+- **Fixed price** suits a well-specified first version. The risk of overrun sits with the builder, so a good builder scopes carefully first.
+- **Time and materials** suits genuinely uncertain work, and needs a budget cap and regular demos.
+- **Monthly retainer** suits a live product that ships every week.
+
+ESARC uses a ladder where each step can be the last. A free 30-minute call, then a discovery week at $2,500 that is credited to your sprint if you go ahead, then a fixed-price pilot or MVP sprint, then an optional retainer. Packages are priced per project or per month, never by the hour. See [services and pricing](/services) for what each includes.
+
+## How to scope a first version
+
+1. **Write the one-sentence outcome.** "Dog walkers can book and pay online" beats "a marketplace platform."
+2. **List the core journeys**, usually three to five, and cut everything else for version one.
+3. **Name the data and the integrations** each journey touches.
+4. **Decide the hard constraints:** compliance, platforms, launch date.
+5. **Mark the unknowns** and spend time resolving the riskiest ones first.
+6. **Defer the rest** to a written "later" list, so it is deferred rather than forgotten.
+
+A discovery week does exactly this and ends in a spec, a technical plan, an eval plan and a list of risks, plus a fixed quote for the build.
+
+## Ongoing costs people forget
+
+Building is not the whole bill. Budget for hosting, third-party services and licences, monitoring, security updates, dependency upgrades, support and the next round of features. Software needs continuing investment after launch. The right amount depends on the product, so plan for it rather than assuming zero.
+
+## Cheaper is not always cheaper
+
+A low quote with a vague scope tends to grow through change requests. A prototype with no tests and no structure is cheap to start and expensive to extend. Ask what the price includes: tests, deployment, monitoring, handover documentation and who owns the code. Make sure the answer to the last one is you.
+
+## What we'd do
+
+1. Spend a week on a spec before committing to a build budget.
+2. Cut the first version to three to five journeys.
+3. Choose a fixed price for defined scope, and a retainer only for ongoing work.
+4. List integrations and data migration explicitly, as separate line items.
+5. Ask what is included: tests, monitoring, deployment, handover.
+6. Keep a running budget for hosting and maintenance after launch.
+
+Architecture choices also move cost: a [modular monolith](/insights/modular-monolith-first-version-architecture) is usually cheaper to build and run than a set of services. And the way a team builds matters too; see [agent-built, partner-reviewed](/insights/agent-built-partner-reviewed).
+
+## FAQ
+
+### Can you give me a price without a call?
+
+Our package prices are public above. A price for your specific project needs a short conversation, then a discovery week to turn it into a fixed quote.
+
+### Is the discovery fee extra?
+
+No. It is credited to your sprint if you go ahead.
+
+### Do you charge by the hour?
+
+No. Packages are priced per project or per month.
+
+### What if the scope changes mid-build?
+
+Ask any builder how change requests are handled before you sign. At ESARC, sprints are fixed scope and fixed price, with a week-two checkpoint where either side can stop.
+
+### Should I pick the lowest quote?
+
+Not on price alone. Compare what is included and who reviews the code, because rework and coordination can erase a low headline number.
+
+## Work with us
+
+[Book a free 30-minute call](/contact) and tell us what you want to build. We will say honestly whether we are the right team.

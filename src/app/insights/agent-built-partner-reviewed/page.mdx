@@ -1,0 +1,135 @@
+import imageVaibhav from '@/images/team/vaibhav.jpg'
+
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'Agent-built, partner-reviewed engineering with AI',
+  description:
+    'How we use AI coding agents to move fast and keep quality high: written specs, tests first, small diffs, human review of every change, and evals for AI features.',
+  author: {
+    name: 'Vaibhav Malhotra',
+    role: 'Founder and principal AI engineer, ESARC',
+    image: { src: imageVaibhav },
+    id: 'https://esarc.dev/about#vaibhav',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/agent-built-partner-reviewed' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/agent-built-partner-reviewed',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+Agent-built, partner-reviewed means AI coding agents draft the code, the tests and the checks, and a senior engineer reads every diff before it merges. The agents supply speed. The human supplies judgement: what to build, what to refuse, and whether a change is actually correct. We recommend this loop to any team using coding agents: a written spec, tests that exist before the code, small reviewable diffs, scoped credentials and, for AI features, evals in CI.
+
+This is how we describe our own process on the [About page](/about). The rest of this note explains the reasoning so you can apply it yourself. If you are choosing a build partner, our [custom software development](/solutions/custom-software-development) page covers what an engagement looks like.
+
+## Why agents need a harness, not just a prompt
+
+A coding agent is a fast, tireless junior engineer with an excellent memory for syntax and no stake in the outcome. Left alone, it will happily produce code that compiles, passes the tests it wrote for itself and does the wrong thing. The failure mode is not typos. It is confident plausibility: an extra abstraction nobody asked for, a quietly swallowed error, a test that asserts what the code does rather than what it should do.
+
+So the question is never "can the agent write this?" It is "what checks stand between the agent's output and production?" The harness is those checks. Treat AI output as a draft, and make the proof layer (tests, review, verification) strong enough that you do not need to trust the draft.
+
+## The loop we recommend
+
+```text
+ spec  ->  tests  ->  agent drafts  ->  automated checks
+                                              |
+                      merge  <-  human review +
+                                  (evals, for AI features)
+```
+
+### 1. Start from a written spec
+
+Before any code, write down the behaviour, the area of the codebase it touches and how you will know it works. A page is enough. The spec is what the agent works from and what the reviewer reviews against. Without it, review turns into guessing at intent.
+
+For a new engagement this is the output of discovery: a spec, a technical plan, an eval plan and a list of risks. For a feature inside a live product it is a short ticket with acceptance criteria.
+
+### 2. Write the tests first, or at least separately
+
+Ask for the failing test before the implementation, and read the test yourself. A test is a statement of intent; if it is wrong, everything built on it is wrong. Agents are good at generating a lot of tests quickly. Review for what they are missing: edge cases, failure paths, and cases where two reasonable readings of the spec diverge.
+
+### 3. Keep diffs small
+
+Review quality collapses as diffs grow. A reviewer can genuinely understand a few hundred changed lines; beyond that they skim. Tell agents to work in small, coherent steps, one concern per pull request, and reject sprawling ones. Parallel agents are most useful when each owns a separate, well-bounded task rather than a shared tangle of files.
+
+### 4. Automated checks before human eyes
+
+Type checking, linting, unit and integration tests, and a build should all pass before a person looks. These checks are free and objective, and they keep the human's attention for what only a human can judge. Agents can run them themselves and fix their own failures.
+
+### 5. A person reads every diff
+
+This is the step teams skip when the agent output looks good, and it is the one that matters. Review for:
+
+- Does it do what the spec says, and nothing else?
+- Is there code the change did not need? Delete it.
+- Are errors handled or swallowed?
+- Does it touch security, money, permissions or data deletion? Slow down.
+- Would a new engineer understand it in six months?
+
+The reviewer owns the call. "The agent wrote it" is never an explanation for a defect.
+
+### 6. Evals for AI features
+
+When the product itself uses a model, ordinary tests are not enough, because model behaviour shifts with prompts, retrieval and model versions. Build a regression set from real failure modes and run it in CI so that a prompt or model change is tested before it ships. Our note on the [ROI of an eval harness](/insights/eval-harness-roi) covers why this pays back. Deterministic checks (did the agent call the right tool?) come first; model-graded checks are useful where they add signal, but irreversible decisions stay with humans.
+
+## Guardrails around the agents
+
+Process is not enough; set the blast radius too.
+
+- **Scoped repository access.** Agents work through limited access to the repo, on branches, with no ability to push to the main line.
+- **No production credentials.** Agents never hold them. Deploys go through a pipeline a human triggers or approves.
+- **Secrets stay out of context.** Do not paste keys or customer data into prompts.
+- **Everything is auditable.** Pull requests, CI results and review comments form the record of what changed and why.
+- **Cost limits.** Cap spend per run and per day for any agent that loops.
+
+## Where agents help most, and where they do not
+
+Agents are strongest on well-specified, well-bounded work: scaffolding, CRUD endpoints, migrations, test generation, refactors with good test coverage and documentation. They are weakest where the problem is underspecified, where the right answer depends on business context they have not seen, or where a subtle design decision will compound for years. Architecture, data modelling and security design are human work with agent assistance, not the reverse.
+
+## What we'd do
+
+1. Write the spec first, even if it is half a page.
+2. Insist on tests that a person has read.
+3. Cap pull request size and reject the ones that sprawl.
+4. Make the automated checks mandatory before review.
+5. Have a named human reviewer who owns each merge.
+6. Keep agents away from production credentials and merge rights.
+7. Add evals before shipping any model-dependent feature.
+
+For a concrete first-version architecture that suits this process, read [modular monolith first](/insights/modular-monolith-first-version-architecture). For what the work costs, see [how much custom software costs](/insights/how-much-does-custom-software-cost).
+
+## FAQ
+
+### Does using AI agents make the work cheaper?
+
+It changes where the effort goes: less typing, more specifying and reviewing. We do not promise a percentage. Our prices are published on the [services page](/services) and are fixed per sprint, so you know the cost before the build starts.
+
+### Is AI-written code less secure?
+
+It can be, if nobody reviews it. The defence is the same as for any code: review, tests, dependency checks and least-privilege access. The reviewer should be especially careful with authentication, authorisation, input handling and anything touching money.
+
+### Who owns the code?
+
+The client does. Work-for-hire terms are signed before the first pull request and the code lives in the client's repositories from the start.
+
+### Can a small team adopt this without a partner?
+
+Yes. The loop works at any size. The requirement is that someone experienced reads every change and has the authority to reject it.
+
+## Work with us
+
+This is how every ESARC project runs. [Book a free 30-minute call](/contact) and we will tell you whether it fits what you are building.

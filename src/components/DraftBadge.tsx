@@ -14,7 +14,7 @@ export function DraftBadge({
   return (
     <span
       className={clsx(
-        'inline-flex items-center rounded-sm border border-dashed border-redline px-1.5 font-condensed text-xs font-semibold leading-5 text-redline',
+        'inline-flex items-center rounded-sm border border-dashed border-redline px-1.5 font-condensed text-sm font-semibold leading-5 text-redline',
         className,
       )}
     >

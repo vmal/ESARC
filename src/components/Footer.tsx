@@ -9,6 +9,7 @@ import { siteConfig } from '@/config/site'
 const links = [
   { title: 'Work', href: '/work' },
   { title: 'Services', href: '/services' },
+  { title: 'Solutions', href: '/solutions' },
   { title: 'About', href: '/about' },
   { title: 'Insights', href: '/insights' },
   { title: 'Contact', href: '/contact' },
@@ -30,7 +31,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-block px-2 py-2 transition hover:text-neutral-950"
+                  className="min-h-11 inline-flex items-center px-2 transition hover:text-neutral-950"
                 >
                   {link.title}
                 </Link>
@@ -39,14 +40,18 @@ export function Footer() {
           </ul>
         </nav>
         <div className="mb-20 mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-neutral-950/10 pt-12">
-          <Link href="/" aria-label="ESARC home">
+          <Link
+            href="/"
+            aria-label="ESARC home"
+            className="min-h-11 inline-flex items-center"
+          >
             <Logo className="h-8" fillOnHover />
           </Link>
           <p className="text-sm text-neutral-700">
             Vancouver, Canada ·{' '}
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              className="transition hover:text-neutral-950"
+              className="min-h-11 inline-flex items-center underline underline-offset-4 transition hover:text-neutral-950"
             >
               {siteConfig.contactEmail}
             </a>

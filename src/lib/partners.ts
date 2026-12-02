@@ -52,8 +52,8 @@ export const partners = [
       { label: 'Portfolio', href: 'https://bhimeshchauhan.github.io/' },
     ],
     shortBio:
-      'Engineering leader for AI-powered products, clinical documentation, RAG systems, biomedical data infrastructure, IoT platforms, and enterprise ML integrations.',
-    bio: 'Bhimesh brings 10+ years across startups and scale-ups, with recent work leading AI data infrastructure at BenchSci and co-founding Scrubs Co-Pilot. He designed Wrangle, a consumer travel app built at ESARC, and owns most of its codebase. His background spans RAG, LLM systems, real-time clinical documentation, IoT operations, personalization, and AutoML integrations.',
+      'Electrical engineer turned software lead: AI products, RAG systems, data infrastructure, and IoT and hardware platforms from aeroponics firmware to fleets of smart kiosks.',
+    bio: 'Bhimesh brings 10+ years across startups and scale-ups, with recent work leading AI data infrastructure at BenchSci and co-founding Scrubs Co-Pilot. He designed Wrangle, a consumer travel app built at ESARC, and owns most of its codebase. He studied electrical engineering and his background spans IoT and hardware integration (Modbus RS485, device telemetry and control), data science, RAG and LLM systems, personalization and AutoML integrations.',
     companies: partnerCompanies,
   },
 ] as const
