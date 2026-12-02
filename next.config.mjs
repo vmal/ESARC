@@ -13,6 +13,12 @@ import { unifiedConditional } from 'unified-conditional'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Inline SITE_ENV at build time so client components (the footer's draft
+  // social links, DraftBadge, etc.) see the same value as the server. Without
+  // this, `isProductionDeploy` is false in the browser and true on the server,
+  // which breaks hydration on production builds. The deploy job sets SITE_ENV
+  // for the build.
+  env: { SITE_ENV: process.env.SITE_ENV ?? '' },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   // Case-study pages request logos at quality 90; Next 15 rejects any
   // quality not listed here with a 400.

@@ -24,12 +24,18 @@ export function DrawingFrame() {
       ) {
         return
       }
-      sessionStorage.setItem(KEY, '1')
     } catch {
       return // storage blocked: skip rather than replay on every page
     }
     setShow(true)
-    let t = window.setTimeout(() => setShow(false), 900)
+    // Mark as seen when the frame finishes (not at start), so React StrictMode's
+    // double effect run in dev re-arms the timer instead of leaving it mounted.
+    let t = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem(KEY, '1')
+      } catch {}
+      setShow(false)
+    }, 900)
     return () => window.clearTimeout(t)
   }, [])
 

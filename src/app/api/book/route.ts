@@ -147,7 +147,10 @@ export async function POST(req: NextRequest) {
         sender: FROM,
         to: [{ email: TO_EMAIL }],
         replyTo: { email: p.email, name: p.name },
-        subject: `ESARC call request: ${p.name}, ${pacific}`,
+        subject: `ESARC call request: ${p.name.replace(
+          /[\r\n]+/g,
+          ' ',
+        )}, ${pacific}`,
         htmlContent,
       }),
     })

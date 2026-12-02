@@ -34,24 +34,24 @@ export default async function BlogArticleWrapper({
     description: article.description,
     datePublished,
     ...(article.dateModified && { dateModified: article.dateModified }),
-    author: article.author.id
-      ? { '@id': article.author.id }
-      : {
-          '@type': 'Person',
-          name: article.author.name,
-          url: 'https://esarc.dev/about',
-        },
-    publisher: article.author.id
-      ? { '@id': 'https://esarc.dev/#org' }
-      : {
-          '@type': 'Organization',
-          name: 'ESARC',
-          url: 'https://esarc.dev',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://esarc.dev/favicon.ico',
-          },
-        },
+    // @id links to the site-wide graph; name and logo stay inline because
+    // Article rich results are validated per <script> block.
+    author: {
+      '@type': 'Person',
+      ...(article.author.id && { '@id': article.author.id }),
+      name: article.author.name,
+      url: 'https://esarc.dev/about',
+    },
+    publisher: {
+      '@type': 'Organization',
+      ...(article.author.id && { '@id': 'https://esarc.dev/#org' }),
+      name: 'ESARC',
+      url: 'https://esarc.dev',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://esarc.dev/favicon.ico',
+      },
+    },
     mainEntityOfPage: `https://esarc.dev${href}`,
     url: `https://esarc.dev${href}`,
   }

@@ -28,10 +28,14 @@ export const TOPICS = [
 
 const MIN = 60_000
 
+const offsetFormatters = new Map<string, Intl.DateTimeFormat>()
+
 /** Offset (ms) of `timeZone` from UTC at the instant `ms`. */
 function zoneOffset(ms: number, timeZone: string) {
-  const p = Object.fromEntries(
-    new Intl.DateTimeFormat('en-US', {
+  // Building an Intl formatter is slow; one slot check builds hundreds of times.
+  let fmt = offsetFormatters.get(timeZone)
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat('en-US', {
       timeZone,
       hourCycle: 'h23',
       year: 'numeric',
@@ -41,8 +45,10 @@ function zoneOffset(ms: number, timeZone: string) {
       minute: 'numeric',
       second: 'numeric',
     })
-      .formatToParts(new Date(ms))
-      .map((x) => [x.type, Number(x.value)]),
+    offsetFormatters.set(timeZone, fmt)
+  }
+  const p = Object.fromEntries(
+    fmt.formatToParts(new Date(ms)).map((x) => [x.type, Number(x.value)]),
   )
   return (
     Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) -

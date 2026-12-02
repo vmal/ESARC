@@ -50,6 +50,8 @@ export function BookingFlow({
   const [formError, setFormError] = useState('')
   const [sending, setSending] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
+  // Turnstile tokens are single use: remount the widget after any failed send.
+  const [attempt, setAttempt] = useState(0)
 
   // Computed after mount so the visitor's own clock and zone are used.
   useEffect(() => {
@@ -94,9 +96,8 @@ export function BookingFlow({
     setErrors(next)
     setFormError('')
     if (Object.keys(next).length) {
-      ;(
-        e.currentTarget.querySelector('[aria-invalid="true"]') as HTMLElement
-      )?.focus()
+      // aria-invalid isn't in the DOM yet (state is async), so focus by id.
+      document.getElementById(`${uid}-${Object.keys(next)[0]}`)?.focus()
       return
     }
     setSending(true)
@@ -128,6 +129,7 @@ export function BookingFlow({
         setSlot('')
         setStep(1)
       } else {
+        setAttempt((n) => n + 1)
         setFormError(
           `${
             body?.error ?? 'Something went wrong.'
@@ -135,6 +137,7 @@ export function BookingFlow({
         )
       }
     } catch {
+      setAttempt((n) => n + 1)
       setFormError(
         'Network error. Please try again, or email vaibhav@esarc.dev.',
       )
@@ -151,7 +154,8 @@ export function BookingFlow({
     a.href = URL.createObjectURL(blob)
     a.download = 'esarc-call-request.ics'
     a.click()
-    URL.revokeObjectURL(a.href)
+    // Revoking synchronously can cancel the download in Safari/Firefox.
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
 
   const card =
@@ -391,7 +395,11 @@ export function BookingFlow({
             </label>
           </div>
           {turnstileSiteKey && (
-            <TurnstileWidget siteKey={turnstileSiteKey} className="mt-6" />
+            <TurnstileWidget
+              key={attempt}
+              siteKey={turnstileSiteKey}
+              className="mt-6"
+            />
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

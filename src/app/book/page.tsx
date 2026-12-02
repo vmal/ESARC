@@ -10,11 +10,13 @@ import { BookingFlow } from './BookingFlow'
 const description =
   "Free 30-minute call. Tell us what you want to build and we'll say honestly whether we're the right team. We confirm by email within one business day."
 
+// TURNSTILE_SITE_KEY is a runtime var (wrangler.jsonc), so don't bake it in at build.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Book a free 30-minute call | ESARC',
   description,
   alternates: { canonical: '/book' },
-  robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     url: '/book',

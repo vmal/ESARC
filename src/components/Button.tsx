@@ -16,7 +16,7 @@ export function Button({
 }: ButtonProps) {
   className = clsx(
     className,
-    'inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition',
+    'inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50',
     invert
       ? 'bg-white text-neutral-950 hover:bg-neutral-200'
       : 'bg-neutral-950 text-white hover:bg-neutral-800',

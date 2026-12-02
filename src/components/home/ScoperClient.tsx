@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 
@@ -41,16 +41,36 @@ export function ScoperClient({
   let [stage, setStage] = useState<string>()
   let rec = stage ? recs[stage] : undefined
   let step = !choice ? 0 : !rec ? 1 : 2
+  let panel = useRef<HTMLDivElement>(null)
+  // After a user action, move focus to the new step's heading once it has
+  // animated in, so keyboard and screen-reader users aren't dropped on <body>.
+  let focusNext = useRef(false)
 
   return (
     <div className="mt-10 rounded-[2rem] bg-white p-6 shadow-xl shadow-neutral-950/5 ring-1 ring-neutral-950/5 sm:p-10">
       <p className="font-condensed text-sm font-semibold text-accent">
         Step {step + 1} of 3
       </p>
+      <p role="status" aria-live="polite" className="sr-only">
+        Step {step + 1} of 3
+      </p>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={step}
-          aria-live="polite"
+          ref={panel}
+          onAnimationComplete={(definition) => {
+            // Only the enter animation (opacity 1) counts, not the old step's exit.
+            if (
+              typeof definition !== 'object' ||
+              (definition as { opacity?: number }).opacity !== 1
+            )
+              return
+            if (!focusNext.current) return
+            focusNext.current = false
+            panel.current
+              ?.querySelector<HTMLElement>('[data-step-heading]')
+              ?.focus()
+          }}
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -24 }}
@@ -59,7 +79,13 @@ export function ScoperClient({
           {step === 0 && (
             <Question title="What do you want to build?">
               {what.map((w) => (
-                <Option key={w} onClick={() => setChoice(w)}>
+                <Option
+                  key={w}
+                  onClick={() => {
+                    focusNext.current = true
+                    setChoice(w)
+                  }}
+                >
                   {w}
                 </Option>
               ))}
@@ -68,7 +94,13 @@ export function ScoperClient({
           {step === 1 && (
             <Question title="Where are you today?">
               {stages.map((s) => (
-                <Option key={s.id} onClick={() => setStage(s.id)}>
+                <Option
+                  key={s.id}
+                  onClick={() => {
+                    focusNext.current = true
+                    setStage(s.id)
+                  }}
+                >
                   {s.label}
                 </Option>
               ))}
@@ -76,7 +108,11 @@ export function ScoperClient({
           )}
           {step === 2 && rec && (
             <div className="mt-4">
-              <h3 className="font-display text-3xl font-semibold text-neutral-950">
+              <h3
+                tabIndex={-1}
+                data-step-heading
+                className="font-display text-3xl font-semibold text-neutral-950 focus:outline-none"
+              >
                 {rec.name}
               </h3>
               <p className="mt-2 text-lg text-neutral-700">
@@ -96,6 +132,7 @@ export function ScoperClient({
                 <button
                   type="button"
                   onClick={() => {
+                    focusNext.current = true
                     setChoice(undefined)
                     setStage(undefined)
                   }}
@@ -121,7 +158,11 @@ function Question({
 }) {
   return (
     <div className="mt-4">
-      <h3 className="font-display text-2xl font-semibold text-neutral-950">
+      <h3
+        tabIndex={-1}
+        data-step-heading
+        className="font-display text-2xl font-semibold text-neutral-950 focus:outline-none"
+      >
         {title}
       </h3>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">{children}</div>
