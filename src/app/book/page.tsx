@@ -57,7 +57,10 @@ export default function BookPage() {
       </PageIntro>
 
       <Container className="mt-16 sm:mt-24">
-        <BookingFlow turnstileSiteKey={process.env.TURNSTILE_SITE_KEY} />
+        <BookingFlow
+          turnstileSiteKey={process.env.TURNSTILE_SITE_KEY}
+          serverNow={Date.now()}
+        />
         <p className="mt-8 text-sm text-neutral-600">
           Prefer to use Google Calendar?{' '}
           <a

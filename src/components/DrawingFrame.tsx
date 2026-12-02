@@ -15,27 +15,30 @@ export function DrawingFrame() {
   let [show, setShow] = useState(false)
   let counter = useRef<HTMLSpanElement>(null)
 
+  // True once this mount has decided to play. React StrictMode runs effects
+  // twice in dev; without this the second run would see the "seen" flag set
+  // by the first and leave the frame mounted.
+  let started = useRef(false)
+
   useEffect(() => {
     try {
-      if (
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        /bot|crawl|spider|slurp/i.test(navigator.userAgent) ||
-        sessionStorage.getItem(KEY)
-      ) {
-        return
+      if (!started.current) {
+        if (
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          /bot|crawl|spider|slurp/i.test(navigator.userAgent) ||
+          sessionStorage.getItem(KEY)
+        ) {
+          return
+        }
+        // Mark it seen straight away: leaving within 0.9 s must not replay it.
+        sessionStorage.setItem(KEY, '1')
+        started.current = true
       }
     } catch {
       return // storage blocked: skip rather than replay on every page
     }
     setShow(true)
-    // Mark as seen when the frame finishes (not at start), so React StrictMode's
-    // double effect run in dev re-arms the timer instead of leaving it mounted.
-    let t = window.setTimeout(() => {
-      try {
-        sessionStorage.setItem(KEY, '1')
-      } catch {}
-      setShow(false)
-    }, 900)
+    let t = window.setTimeout(() => setShow(false), 900)
     return () => window.clearTimeout(t)
   }, [])
 

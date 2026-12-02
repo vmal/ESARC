@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef } from 'react'
 type Turnstile = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
   remove: (widgetId: string) => void
+  reset: (widgetId: string) => void
 }
 
 declare global {
@@ -22,9 +23,12 @@ declare global {
  */
 export function TurnstileWidget({
   siteKey,
+  action = 'contact',
   className,
 }: {
   siteKey: string
+  /** Reported to Cloudflare so each form can be told apart in analytics. */
+  action?: string
   className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -35,10 +39,15 @@ export function TurnstileWidget({
     widgetId.current = window.turnstile.render(ref.current, {
       sitekey: siteKey,
       appearance: 'interaction-only',
-      action: 'contact',
+      action,
+      // A token expires after about 5 minutes: fetch a fresh one instead of
+      // letting the visitor submit a dead token.
+      'expired-callback': () => {
+        if (widgetId.current) window.turnstile?.reset(widgetId.current)
+      },
       language: 'en',
     })
-  }, [siteKey])
+  }, [siteKey, action])
 
   useEffect(() => {
     render()

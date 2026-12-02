@@ -100,7 +100,11 @@ export function generateSlots(
   const out: BookingDay[] = []
   let counted = 0
   // Cap the scan so an empty `days` config can't loop forever.
-  for (let i = 0; counted < cfg.businessDaysAhead && i < 60; i++) {
+  for (
+    let i = 0;
+    counted < cfg.businessDaysAhead && i < cfg.businessDaysAhead * 7 + 14;
+    i++
+  ) {
     // Calendar arithmetic only; UTC avoids any DST effect on the date itself.
     const day = new Date(Date.UTC(start.y, start.m - 1, start.d + i))
     if (!cfg.days.includes(day.getUTCDay())) continue

@@ -80,3 +80,10 @@ test('ics has start/end for the slot', () => {
   assert.match(ics, /DTSTART:20260608T160000Z/)
   assert.match(ics, /DTEND:20260608T163000Z/)
 })
+
+test('a sparse schedule still returns all requested days', () => {
+  // One day a week needs 98 calendar days to find 14 days: the scan must not stop early.
+  const weekly = { ...cfg, days: [3] }
+  const days = generateSlots(new Date('2026-11-02T12:00:00Z'), weekly)
+  assert.equal(days.length, 14)
+})

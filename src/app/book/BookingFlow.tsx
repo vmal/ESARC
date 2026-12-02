@@ -36,13 +36,20 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function BookingFlow({
   turnstileSiteKey,
+  serverNow,
 }: {
   turnstileSiteKey?: string
+  /** Server clock at render. Slots and the render-time check use it, so a
+   * visitor whose own clock is off still gets slots the server accepts. */
+  serverNow: number
 }) {
   const uid = useId()
   const [days, setDays] = useState<BookingDay[] | null>(null)
   const [tz, setTz] = useState('UTC')
   const [renderedAt, setRenderedAt] = useState(0)
+  // Server time minus this device's time, applied to every "now" below.
+  const clockOffset = useRef(0)
+  const serverDate = () => new Date(Date.now() + clockOffset.current)
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [date, setDate] = useState('')
   const [slot, setSlot] = useState('')
@@ -56,9 +63,10 @@ export function BookingFlow({
   // Computed after mount so the visitor's own clock and zone are used.
   useEffect(() => {
     setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
-    setDays(generateSlots())
-    setRenderedAt(Date.now())
-  }, [])
+    clockOffset.current = serverNow - Date.now()
+    setDays(generateSlots(serverDate()))
+    setRenderedAt(serverNow)
+  }, [serverNow])
 
   // Move focus to the new step's heading so screen readers and keyboard users land on it.
   const first = useRef(true)
@@ -125,7 +133,7 @@ export function BookingFlow({
         setStep(3)
       } else if (res.status === 409) {
         setFormError(`${body?.error ?? 'That time is gone.'}`)
-        setDays(generateSlots())
+        setDays(generateSlots(serverDate()))
         setSlot('')
         setStep(1)
       } else {
@@ -381,7 +389,7 @@ export function BookingFlow({
           {/* Spam protection, same as the contact form: honeypot + Turnstile + render time. */}
           <div
             aria-hidden="true"
-            className="absolute -left-[10000px] h-px w-px overflow-hidden"
+            className="pointer-events-none fixed left-0 top-0 -z-10 h-px w-px overflow-hidden opacity-0"
           >
             <label>
               Leave this field empty
@@ -397,6 +405,7 @@ export function BookingFlow({
           {turnstileSiteKey && (
             <TurnstileWidget
               key={attempt}
+              action="booking"
               siteKey={turnstileSiteKey}
               className="mt-6"
             />
