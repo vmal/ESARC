@@ -22,16 +22,18 @@ export function CaseStudyIndex({
   title = 'Selected work',
   showAllLink = true,
   className = 'mt-24 sm:mt-32 lg:mt-40',
+  sheet,
 }: {
   rows: Array<CaseStudyRow>
   title?: string
   showAllLink?: boolean
   className?: string
+  sheet?: string
 }) {
   return (
     <Container className={className}>
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader title={title}>
+        <SectionHeader title={title} sheet={sheet}>
           <p>
             What was built, for whom, and what changed. Where we don’t have a
             number we can stand behind yet, we say so.
@@ -47,9 +49,12 @@ export function CaseStudyIndex({
         )}
       </div>
 
-      <ul className="mt-12 border-t border-neutral-950">
+      <ul className="mt-12 overflow-hidden rounded-3xl bg-white px-6 shadow-sm ring-1 ring-neutral-950/5 sm:px-8">
         {rows.map((row) => (
-          <li key={row.href} className="border-neutral-950/15 border-b">
+          <li
+            key={row.href}
+            className="border-b border-neutral-950/10 last:border-b-0"
+          >
             <Link
               href={row.href}
               className="group grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-3 py-7 sm:grid-cols-[5rem_1fr] lg:grid-cols-[5rem_minmax(0,1fr)_16rem] lg:gap-x-10"

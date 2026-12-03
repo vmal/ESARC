@@ -1,15 +1,15 @@
 import { type Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { CompanyLogo } from '@/components/CompanyLogo'
 import { Blockquote } from '@/components/Blockquote'
-import { Border } from '@/components/Border'
 import { Button } from '@/components/Button'
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
 import { JsonLd } from '@/components/JsonLd'
 import { PageIntro } from '@/components/PageIntro'
+import { SectionHeader } from '@/components/home/SectionHeader'
 import { CaseStudyIndex } from '@/components/home/CaseStudyIndex'
 import { isProductionDeploy } from '@/config/site'
 import { headlineMetric } from '@/lib/case-studies/load'
@@ -23,24 +23,20 @@ function CaseStudies({
   caseStudies: Array<MDXEntry<CaseStudy>>
 }) {
   return (
-    <Container className="mt-40">
+    <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="font-display text-2xl font-semibold text-neutral-950">
-          Case studies
-        </h2>
+        <SectionHeader title="Case studies" sheet="02" />
       </FadeIn>
-      <div className="mt-10 space-y-20 sm:space-y-24 lg:space-y-32">
+      <div className="mt-12 space-y-8 sm:space-y-10">
         {caseStudies.map((caseStudy) => (
           <FadeIn key={caseStudy.client}>
             <article>
-              <Border className="grid grid-cols-3 gap-x-8 gap-y-8 pt-16">
+              <div className="grid grid-cols-3 gap-x-8 gap-y-8 rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 sm:p-10">
                 <div className="col-span-full sm:flex sm:items-center sm:justify-between sm:gap-x-8 lg:col-span-1 lg:block">
                   <div className="sm:flex sm:items-center sm:gap-x-6 lg:block">
-                    <Image
-                      src={caseStudy.logo}
-                      alt={caseStudy.client}
-                      sizes="64px"
-                      className="h-10 w-auto max-w-[10rem] flex-none object-contain object-left brightness-0"
+                    <CompanyLogo
+                      name={caseStudy.client}
+                      className="[--u:1.5rem]"
                     />
                     <h3 className="mt-6 text-sm font-semibold text-neutral-950 sm:mt-0 lg:mt-8">
                       {caseStudy.client}
@@ -60,7 +56,7 @@ function CaseStudies({
                 <div className="col-span-full lg:col-span-2 lg:max-w-2xl">
                   <dl className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="border-t border-neutral-950/10 pt-4">
-                      <dt className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      <dt className="font-condensed text-sm font-semibold uppercase tracking-wide text-neutral-500">
                         Client
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-neutral-950">
@@ -69,7 +65,7 @@ function CaseStudies({
                     </div>
                     {caseStudy.sector && (
                       <div className="border-t border-neutral-950/10 pt-4">
-                        <dt className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                        <dt className="font-condensed text-sm font-semibold uppercase tracking-wide text-neutral-500">
                           Sector
                         </dt>
                         <dd className="mt-1 text-sm font-semibold text-neutral-950">
@@ -78,7 +74,7 @@ function CaseStudies({
                       </div>
                     )}
                     <div className="border-t border-neutral-950/10 pt-4">
-                      <dt className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+                      <dt className="font-condensed text-sm font-semibold uppercase tracking-wide text-neutral-500">
                         Service
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-neutral-950">
@@ -87,7 +83,7 @@ function CaseStudies({
                     </div>
                     {caseStudy.metric && (
                       <div className="border-t border-accent pt-4">
-                        <dt className="font-mono text-xs uppercase tracking-wider text-accent">
+                        <dt className="font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
                           Outcome
                         </dt>
                         <dd className="mt-1 text-sm font-semibold text-neutral-950">
@@ -121,7 +117,7 @@ function CaseStudies({
                     </Blockquote>
                   )}
                 </div>
-              </Border>
+              </div>
             </article>
           </FadeIn>
         ))}
@@ -208,6 +204,7 @@ export default async function Work() {
       {drafts.length > 0 && (
         <CaseStudyIndex
           title="Case studies"
+          sheet="01"
           showAllLink={false}
           className="mt-24 sm:mt-32"
           rows={drafts.map((doc) => ({

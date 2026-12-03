@@ -1,0 +1,156 @@
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'Mobile app architecture: React Native, offline-first',
+  description:
+    'How to choose between React Native and native, design offline-first sync and conflict rules, separate server and UI state, and ship mobile releases safely.',
+  author: {
+    name: 'Bhimesh Chauhan',
+    role: 'Partner and principal engineer, ESARC',
+    image: { src: '/bhimesh.jpg', width: 96, height: 96 },
+    id: 'https://esarc.dev/about#bhimesh',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/mobile-app-architecture-offline-first' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/mobile-app-architecture-offline-first',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+Choose React Native when one team and one codebase fit the product, and go native where the product depends on deep platform features. Make the local database the app's source of truth if your users can lose signal, and queue writes for sync. Keep server data and UI state separate. Ship through staged rollouts with crash reporting and a way to turn features off without a store review. These choices are cheap early and costly to retrofit.
+
+If you are planning a build, see our [mobile app development](/solutions/mobile-app-development) page.
+
+## React Native, native, or something else
+
+| Option | Fits when | Watch for |
+| --- | --- | --- |
+| React Native (with Expo or bare) | Most business and consumer apps, small teams, a web client sharing TypeScript | Native modules for unusual hardware, and keeping up with upgrades |
+| Native Android (Kotlin) and iOS (Swift) | Deep OS integration, demanding background work, heavy graphics, specialised hardware | Two codebases and two skill sets to maintain |
+| Web app or PWA | Content apps, internal tools, no store requirement | Limited background and device capabilities, especially on iOS |
+| Other cross-platform frameworks | Teams already invested in them | Ecosystem and hiring pool |
+
+We recommend React Native with TypeScript as the default, because it halves the surface to maintain and lets web and mobile share types and validation. We drop to native code for the single feature that needs it, such as a Bluetooth integration or a background task, rather than for the whole app. Choose fully native when the product's core value is the platform integration itself.
+
+Decide this in discovery, before design, because it changes staffing and timelines.
+
+## Where state lives
+
+Mobile apps fail on stale and inconsistent data more often than on crashes. A clean model helps:
+
+- **Server state**: data owned by the backend (orders, profiles, listings). Cache it, revalidate it, and treat it as potentially stale. Libraries built for this, such as TanStack Query, handle fetching, caching and retries so you do not hand-roll them.
+- **Local persistent state**: data the app must keep across launches, such as drafts and queued writes, in a local database.
+- **UI state**: whether a modal is open, which tab is selected. Keep it local to the screen and small.
+
+Do not put server data in a global store and then try to keep it in sync by hand. That is the source of the bug where one screen shows the old value.
+
+## Offline-first
+
+Offline-first means the app works from local data and treats the network as an optimisation. It is worth it when users are in basements, on trains, in warehouses or in the field, and when losing a half-written entry is unacceptable. It is not free: it adds a sync engine's worth of design. Decide whether you need it before you build the first screen.
+
+```text
+   UI  <--reads--  local database (SQLite)  --writes--> outbox queue
+                          ^                                  |
+                          |  apply server changes            | send when online
+                          +----------  sync engine  <-------+
+                                           |
+                                           v
+                                      API / server
+```
+
+### The local database is the source of truth
+
+The UI reads from the local database and never waits on the network. A sync process runs in the background and reconciles with the server. SQLite is the usual base on both platforms, with a layer such as WatermelonDB, Realm or a hand-built repository on top.
+
+### Writes go to an outbox
+
+When the user acts, write to the local database immediately and add an entry to an outbox queue. The sync engine sends queued operations in order when connectivity returns. Each operation needs a client-generated ID, so retries are idempotent on the server: the same request twice produces one result.
+
+### Pull changes incrementally
+
+Ask the server for changes since a cursor, such as a last-sync timestamp or a monotonic version, rather than downloading everything. Handle deletions explicitly with tombstones, or they will never propagate.
+
+### Decide the conflict rules early
+
+Two devices edit the same record offline. Someone has to win, and it should be a decision, not an accident. Options:
+
+1. **Last write wins** by server timestamp. Simple and fine for low-stakes fields, but it silently loses edits.
+2. **Field-level merge.** Merge changes per field so unrelated edits both survive.
+3. **Operation-based or CRDT approaches.** Strong for collaborative text and counters, with more complexity.
+4. **Ask the user.** For rare, high-value conflicts, surface both versions.
+
+Pick per entity. A settings flag can be last-write-wins. An order cannot.
+
+### Make sync visible
+
+Show pending changes, last synced time and errors. Users forgive offline operation if the app tells them what is happening. Never fail silently, and give failed operations a retry path and a way to inspect them in support.
+
+## The API behind the app
+
+Design the API for flaky networks: idempotent writes, pagination, partial responses and compact payloads. Version it from the start, because you cannot force every user to update the app. Keep older app versions working for a defined window and add a minimum-supported-version check that can ask users to upgrade.
+
+For device-connected apps, such as those that monitor or control hardware, the same ideas apply on the device side; see [IoT telemetry pipeline architecture](/insights/iot-telemetry-pipeline-architecture).
+
+## Release engineering
+
+Mobile releases cannot be hot-fixed like a website, so build in safety:
+
+- **CI builds** on every merge, with automated tests and a build signed in a pipeline, not on a laptop.
+- **Internal and beta tracks** (TestFlight, Play internal testing) before public release.
+- **Staged rollout.** Release to a small percentage first and watch crash and error rates before widening.
+- **Crash and performance reporting** from day one, tagged by app version.
+- **Feature flags** to turn features off remotely without a store review.
+- **Over-the-air updates** for JavaScript-only fixes in React Native, within the store's rules, with native changes still going through review.
+- **Plan for review time.** Store review adds delay, so do not schedule a launch to the hour.
+
+## Performance and quality basics
+
+Test on a mid-range or older Android device, not only on a new flagship. Keep lists virtualised, images sized and cached, and the main thread free. Track startup time and screen load times as numbers you watch release over release. Design for accessibility from the start: labels, contrast and dynamic type.
+
+## What we'd do
+
+1. Decide React Native versus native in discovery, and justify any native exceptions.
+2. Decide whether offline-first is required, and design the sync and conflict rules before screens.
+3. Keep server state, persistent local state and UI state separate.
+4. Generate client-side IDs and make every write idempotent.
+5. Version the API and add a minimum-supported-version check.
+6. Ship through beta tracks and staged rollouts with crash reporting and feature flags.
+7. Test on low-end hardware and on a bad network.
+
+How you structure the backend matters too; see [modular monolith first](/insights/modular-monolith-first-version-architecture), and for budgeting a first version, [how much custom software costs](/insights/how-much-does-custom-software-cost).
+
+## FAQ
+
+### Is React Native slower than native?
+
+For most business apps the difference is not noticeable to users. Heavy animation, graphics and demanding background work are where native can pull ahead.
+
+### Do I need offline-first?
+
+Only if users lose connectivity in ways that matter or cannot afford lost input. Otherwise a good cache and clear error states are enough and much cheaper.
+
+### Can I use Expo?
+
+Yes, for most apps. Expo's tooling and build services speed up development, and you can add custom native code when needed.
+
+### How do I handle breaking API changes?
+
+Version the API, keep old versions alive for a window, and use a minimum-supported-version check to retire them.
+
+## Work with us
+
+ESARC builds React Native, Android and iOS apps with the backend behind them. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

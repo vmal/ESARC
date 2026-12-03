@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { DraftBadge } from '@/components/DraftBadge'
 import { JsonLd } from '@/components/JsonLd'
+import { SectionHeader } from '@/components/home/SectionHeader'
 import { HomeContact } from '@/components/home/HomeContact'
 import { siteConfig } from '@/config/site'
 import { type CaseStudyDocument } from '@/lib/case-studies/load'
@@ -15,7 +16,7 @@ function MetaRow({
   children: React.ReactNode
 }) {
   return (
-    <div className="border-neutral-950/15 grid grid-cols-3 gap-4 border-b py-3 lg:grid-cols-1 lg:gap-1">
+    <div className="grid grid-cols-3 gap-4 border-b border-neutral-950/10 py-3 last:border-b-0 lg:grid-cols-1 lg:gap-1">
       <dt className="font-condensed text-sm font-semibold text-neutral-600">
         {label}
       </dt>
@@ -82,8 +83,8 @@ export function CaseStudyDocumentPage({
           </header>
 
           <section
-            aria-label="Results"
-            className="mt-16 border-y border-neutral-950 py-8"
+            aria-label="Key results"
+            className="mt-16 rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 sm:p-10"
           >
             {doc.publishedMetrics.length > 0 ? (
               <dl className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -95,7 +96,7 @@ export function CaseStudyDocumentPage({
                     <dt className="mt-2 text-sm text-neutral-600">
                       {metric.label}
                     </dt>
-                    <dd className="font-display text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
+                    <dd className="font-display text-3xl font-semibold tracking-tight text-accent sm:text-4xl">
                       {metric.value}
                     </dd>
                   </div>
@@ -110,7 +111,7 @@ export function CaseStudyDocumentPage({
 
           <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
             <aside className="lg:col-span-4" aria-label="Project details">
-              <dl className="border-t border-neutral-950 lg:sticky lg:top-8">
+              <dl className="rounded-3xl bg-white px-6 py-2 shadow-sm ring-1 ring-neutral-950/5 lg:sticky lg:top-8">
                 <MetaRow label="Client">{doc.client}</MetaRow>
                 <MetaRow label="Industry">{doc.industry}</MetaRow>
                 <MetaRow label="Year">
@@ -145,7 +146,7 @@ export function CaseStudyDocumentPage({
                 <section
                   key={section.key}
                   aria-labelledby={`section-${section.key}`}
-                  className="border-t border-neutral-950 pb-12 pt-6"
+                  className="border-t border-neutral-950/10 pb-12 pt-6"
                 >
                   <h2
                     id={`section-${section.key}`}
@@ -167,12 +168,13 @@ export function CaseStudyDocumentPage({
 
       {more.length > 0 && (
         <Container className="mt-24 sm:mt-32">
-          <h2 className="font-display text-2xl font-semibold text-neutral-950">
-            More work
-          </h2>
-          <ul className="mt-6 border-t border-neutral-950">
+          <SectionHeader title="More work" sheet="02" />
+          <ul className="mt-6 overflow-hidden rounded-3xl bg-white px-6 shadow-sm ring-1 ring-neutral-950/5">
             {more.map((item) => (
-              <li key={item.slug} className="border-neutral-950/15 border-b">
+              <li
+                key={item.slug}
+                className="border-b border-neutral-950/10 last:border-b-0"
+              >
                 <Link
                   href={item.href}
                   className="group grid grid-cols-1 gap-1 py-5 sm:grid-cols-12 sm:gap-6"

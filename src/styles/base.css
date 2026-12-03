@@ -1,1 +1,92 @@
 @tailwind base;
+
+/* WCAG 2.4.7 / 2.4.11: one visible focus ring everywhere, recoloured on
+   dark and accent surfaces so it keeps 3:1 contrast. */
+:focus-visible {
+  outline: 2px solid #c93c0a;
+  outline-offset: 3px;
+}
+body .bg-neutral-950 :focus-visible {
+  outline-color: #ff9b70;
+}
+body .bg-accent :focus-visible {
+  outline-color: #fff;
+}
+
+/* Anchored jumps (skip link, #hash) never land under the top of the page. */
+html {
+  /* Non-static so framer-motion useScroll({ target }) measures offsets correctly. */
+  position: relative;
+  scroll-padding-top: 1rem;
+}
+
+/* Masked heading reveal (see RevealText). Server HTML is never hidden. */
+.reveal-mask {
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+[data-reveal='hidden'] .reveal-inner {
+  transform: translateY(105%);
+}
+[data-reveal='shown'] .reveal-inner {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0s);
+}
+@keyframes reveal-up {
+  from {
+    transform: translateY(var(--rf, 55%));
+  }
+}
+.reveal-css .reveal-inner {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-css .reveal-inner {
+    animation: none !important;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Scroll-reveal wrappers start inline at opacity 0; show them at once. */
+  /* data-stack: crossfaded labels that must stay hidden (BuildStory, TitleBlock). */
+  [style*='opacity:0;']:not([data-stack]),
+  [style*='opacity: 0;']:not([data-stack]),
+  [style$='opacity:0']:not([data-stack]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Accent text drops to 4.08:1 on the blueprint tint; use a deeper orange there. */
+.bg-blueprint .text-accent {
+  color: #a93306;
+}
+
+/* Dimension line draw-in (see DimensionLine). Server HTML is never hidden. */
+.dim-main {
+  stroke-dasharray: 1;
+}
+.dim-tick,
+.dim-main {
+  transition:
+    stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s;
+}
+[data-dim='hidden'] .dim-main {
+  stroke-dashoffset: 1;
+}
+[data-dim='hidden'] .dim-tick {
+  opacity: 0;
+}
+[data-dim='shown'] .dim-tick:last-child {
+  transition-delay: 0.6s;
+}

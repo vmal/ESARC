@@ -29,12 +29,15 @@ export type MDXEntry<T> = T & { href: string; metadata: T }
 
 export interface Article {
   date: string
+  dateModified?: string
   title: string
   description: string
   author: {
     name: string
     role: string
     image: ImagePropsWithOptionalAlt
+    /** Person @id from the site-wide JSON-LD graph in layout.tsx. */
+    id?: string
   }
 }
 

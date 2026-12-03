@@ -1,0 +1,143 @@
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'Modular monolith first: first-version architecture',
+  description:
+    'Why we recommend a modular monolith for first versions, how to draw module boundaries, and when splitting out a service is actually worth it.',
+  author: {
+    name: 'Bhimesh Chauhan',
+    role: 'Partner and principal engineer, ESARC',
+    image: { src: '/bhimesh.jpg', width: 96, height: 96 },
+    id: 'https://esarc.dev/about#bhimesh',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/modular-monolith-first-version-architecture' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/modular-monolith-first-version-architecture',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+For a first version, build one deployable application with strict internal module boundaries: a modular monolith. It gives a small team one thing to deploy, one place to debug and fast refactoring, while the module boundaries keep an exit open. Split a module into its own service only when you can name a concrete reason: independent scaling, a different runtime, a separate team or isolation of a risky component. "It might scale" is not a reason.
+
+Our [custom software development](/solutions/custom-software-development) page describes how we apply this on client projects.
+
+## What a modular monolith is
+
+A monolith is a single deployable unit. A modular monolith is a monolith whose code is divided into modules that behave almost as if they were separate services: each owns its data and exposes a narrow interface, and other modules cannot reach into its internals.
+
+```text
+ +---------------- one deployable application ----------------+
+ |                                                             |
+ |  +----------+   +----------+   +----------+   +----------+  |
+ |  | accounts |   | billing  |   | catalogue|   | notify   |  |
+ |  | public   |   | public   |   | public   |   | public   |  |
+ |  | API only |   | API only |   | API only |   | API only |  |
+ |  +----+-----+   +----+-----+   +----+-----+   +----+-----+  |
+ |       |  own tables  |  own tables  |  own tables |         |
+ +-------+--------------+--------------+-------------+---------+
+                      one database
+```
+
+The difference from a tangled monolith is discipline: calls go through each module's public interface, and tables belong to one module.
+
+## Why not microservices first
+
+Microservices solve organisational and scaling problems that a new product does not have yet. They also bring costs you pay immediately:
+
+- Every call becomes a network call that can be slow, fail or time out, so you need retries, timeouts and idempotency.
+- A change that touches two services is two deployments, two reviews and a compatibility window.
+- You need service discovery, distributed tracing, per-service pipelines and an on-call picture for each.
+- Transactions across services become sagas or eventual consistency.
+- Local development gets slower and tests get harder.
+
+A team of three to eight people spends its scarce time on that overhead instead of on the product. And early on you do not yet know where the real boundaries are. Getting a boundary wrong inside a monolith is a refactor; getting it wrong between services is a migration.
+
+## How to draw the boundaries
+
+Draw modules around business capabilities, not technical layers. "Billing", "scheduling" and "notifications" are modules. "Controllers", "models" and "utils" are layers, and a layered structure makes every feature touch every folder.
+
+Practical rules:
+
+1. **One owner per table.** Only the owning module reads or writes it directly. Others ask through the module's interface.
+2. **Public interface, private internals.** Export a small set of functions or types. Enforce it with language visibility, package boundaries or a lint rule that fails the build on a forbidden import.
+3. **No cross-module joins in application code.** If billing needs a customer's name, it calls accounts or keeps a small copy updated by an event.
+4. **Events for side effects.** When an order is paid, billing publishes "payment succeeded" in-process, and fulfilment and notifications react. Start with an in-memory dispatcher or a database outbox, not a broker.
+5. **Shared kernel kept tiny.** IDs, money types and a few utilities. If the shared folder keeps growing, the boundaries are wrong.
+
+## Data: one database, separate ownership
+
+One relational database is the right default. You get transactions, constraints and simple operations. Keep the ownership rule above, optionally using separate schemas per module, and you can later move a module's tables to their own database with limited surprise.
+
+Use database constraints for invariants such as uniqueness and foreign keys within a module. Use background jobs, with a table-backed queue to start with, for slow work such as sending email or calling third-party APIs, so a request never waits on them.
+
+## Testing and deployment
+
+A monolith makes testing cheap: run the whole application against a real database in CI, with fast tests for each module's interface plus a handful of end-to-end paths for the critical journeys. One pipeline, one artifact, one rollback.
+
+Deploy behind a health check and keep migrations backward compatible, so you can roll the application back without rolling the schema back. Add structured logging with a request ID from the start; it is the monolith's replacement for distributed tracing.
+
+## When to split a module out
+
+Extract a service when one of these is true and you can say it in a sentence:
+
+- **Different scaling profile.** One component needs ten times the resources of the rest, such as media processing or a model-serving workload.
+- **Different runtime.** A Python machine-learning pipeline beside a TypeScript API is a natural split, and it is common to start there.
+- **Independent teams.** Two teams repeatedly block each other on releases.
+- **Isolation.** A component handles regulated data or untrusted input and benefits from a hard boundary.
+- **Different release cadence or failure tolerance.** A flaky integration should not take the core application down.
+
+If a module has clean ownership of its data and a narrow interface, extraction is mechanical: put the interface behind HTTP or a queue, move the tables, redirect callers. That is the payoff of the discipline.
+
+## Common mistakes
+
+- **Modules in name only.** Folders exist but anything imports anything. Enforce boundaries in the build.
+- **A shared "common" dumping ground.** It becomes the real architecture.
+- **Premature event buses.** An in-process dispatcher is enough until you have a concrete second consumer outside the process.
+- **Skipping the module interface for speed.** The shortcut you take in week two is the extraction you cannot do in year two.
+
+## What we'd do
+
+1. Start with one repository, one deployable and one relational database.
+2. Define three to six modules around business capabilities, each owning its tables.
+3. Enforce the public interface with a lint or build rule.
+4. Use background jobs and an outbox for side effects before introducing a broker.
+5. Add request IDs, structured logs and error tracking before launch.
+6. Write down the explicit conditions under which you would split a module, and revisit them quarterly.
+
+AI coding agents work noticeably better in a codebase like this, because the boundaries tell them what a change may touch; see [agent-built, partner-reviewed](/insights/agent-built-partner-reviewed). For the cost side of first-version decisions, see [how much custom software costs](/insights/how-much-does-custom-software-cost).
+
+## FAQ
+
+### Is a monolith bad for scaling?
+
+Not early. A stateless application behind a load balancer, plus a well-indexed database, takes most products a long way. Scale the bottleneck you measure, not the one you imagine.
+
+### Can I mix a monolith with one separate service?
+
+Yes, and it is common. A machine-learning or media-processing component in its own service, with the rest in one application, is a sensible first split.
+
+### What about serverless functions?
+
+They are fine for isolated event handlers. Using them to build the whole application recreates the microservice costs listed above, so keep the core as one application.
+
+### How big should a module be?
+
+Big enough to own a coherent business capability and its data, small enough that one or two people can hold it in their head.
+
+## Work with us
+
+ESARC builds first versions this way. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

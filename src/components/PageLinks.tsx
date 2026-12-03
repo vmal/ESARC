@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import { Border } from '@/components/Border'
 import { Container } from '@/components/Container'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { GridPattern } from '@/components/GridPattern'
@@ -29,12 +28,9 @@ interface Page {
 
 function PageLink({ page }: { page: Page }) {
   return (
-    <article key={page.href}>
-      <Border
-        position="left"
-        className="relative flex flex-col items-start pl-8"
-      >
-        <h3 className="mt-6 text-base font-semibold text-neutral-950">
+    <article key={page.href} className="h-full">
+      <div className="relative flex h-full flex-col items-start rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0">
+        <h3 className="mt-4 text-base font-semibold text-neutral-950">
           {page.title}
         </h3>
         <time
@@ -54,7 +50,7 @@ function PageLink({ page }: { page: Page }) {
           <ArrowIcon className="w-6 flex-none fill-current" />
           <span className="absolute inset-0" />
         </Link>
-      </Border>
+      </div>
     </article>
   )
 }
@@ -72,9 +68,9 @@ export function PageLinks({
 }) {
   return (
     <div className={clsx('relative pt-24 sm:pt-32 lg:pt-40', className)}>
-      <div className="absolute inset-x-0 top-0 -z-10 h-[884px] overflow-hidden rounded-t-4xl bg-gradient-to-b from-neutral-50">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[884px] overflow-hidden rounded-t-[2.5rem] bg-gradient-to-b from-blueprint/50">
         <GridPattern
-          className="absolute inset-0 h-full w-full fill-neutral-100 stroke-neutral-950/5 [mask-image:linear-gradient(to_bottom_left,white_40%,transparent_50%)]"
+          className="absolute inset-0 h-full w-full fill-blueprint/40 stroke-accent-500/[0.08] [mask-image:linear-gradient(to_bottom_left,white_40%,transparent_50%)]"
           yOffset={-270}
         />
       </div>
@@ -86,7 +82,7 @@ export function PageLinks({
       <Container className={intro ? 'mt-24' : 'mt-16'}>
         <FadeInStagger className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-2">
           {pages.map((page) => (
-            <FadeIn key={page.href}>
+            <FadeIn key={page.href} className="h-full">
               <PageLink page={page} />
             </FadeIn>
           ))}

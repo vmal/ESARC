@@ -25,6 +25,7 @@ import { siteConfig } from '@/config/site'
 const navItems = [
   { title: 'Work', href: '/work' },
   { title: 'Services', href: '/services' },
+  { title: 'Solutions', href: '/solutions' },
   { title: 'About', href: '/about' },
   { title: 'Insights', href: '/insights' },
 ]
@@ -67,6 +68,7 @@ function Header({
   invert?: boolean
 }) {
   let { logoHovered, setLogoHovered } = useContext(RootLayoutContext)!
+  let pathname = usePathname()
 
   return (
     <Container>
@@ -74,20 +76,24 @@ function Header({
         <Link
           href="/"
           aria-label="ESARC home"
+          className="min-h-11 inline-flex items-center"
           onMouseEnter={() => setLogoHovered(true)}
           onMouseLeave={() => setLogoHovered(false)}
         >
           <Logo className="h-8 w-auto" invert={invert} filled={logoHovered} />
         </Link>
-        <div className="flex items-center gap-x-5 sm:gap-x-8">
+        <div className="flex items-center gap-x-3 min-[380px]:gap-x-5 sm:gap-x-8">
           <nav aria-label="Main" className="hidden lg:block">
             <ul role="list" className="flex items-center gap-x-8">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={
+                      pathname.startsWith(item.href) ? 'page' : undefined
+                    }
                     className={clsx(
-                      'text-sm font-semibold transition',
+                      'min-h-11 inline-flex items-center text-sm font-semibold transition',
                       invert
                         ? 'text-white hover:text-neutral-300'
                         : 'text-neutral-950 hover:text-neutral-600',
@@ -99,8 +105,13 @@ function Header({
               ))}
             </ul>
           </nav>
-          <Button href={siteConfig.bookingUrl} invert={invert}>
-            Book a free call
+          <Button
+            href={siteConfig.bookingUrl}
+            invert={invert}
+            className="whitespace-nowrap max-[379px]:px-4"
+          >
+            <span className="min-[380px]:hidden">Book a call</span>
+            <span className="max-[379px]:hidden">Book a free call</span>
           </Button>
           <button
             ref={toggleRef}
@@ -109,7 +120,7 @@ function Header({
             aria-expanded={expanded ? 'true' : 'false'}
             aria-controls={panelId}
             className={clsx(
-              'group -m-2.5 rounded-full p-2.5 transition lg:hidden',
+              'group -m-1 inline-flex h-11 w-11 items-center justify-center rounded-full transition lg:hidden',
               invert ? 'hover:bg-white/10' : 'hover:bg-neutral-950/10',
             )}
             aria-label="Toggle navigation"
@@ -129,16 +140,6 @@ function Header({
   )
 }
 
-function NavigationRow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="even:mt-px sm:bg-neutral-950">
-      <Container>
-        <div className="grid grid-cols-1 sm:grid-cols-2">{children}</div>
-      </Container>
-    </div>
-  )
-}
-
 function NavigationItem({
   href,
   children,
@@ -146,29 +147,41 @@ function NavigationItem({
   href: string
   children: React.ReactNode
 }) {
+  let pathname = usePathname()
+  let current = pathname === href || pathname.startsWith(`${href}/`)
+
   return (
     <Link
       href={href}
-      className="group relative isolate -mx-6 bg-neutral-950 px-6 py-10 even:mt-px sm:mx-0 sm:px-0 sm:py-16 sm:odd:pr-16 sm:even:mt-0 sm:even:border-l sm:even:border-neutral-800 sm:even:pl-16"
+      aria-current={current ? 'page' : undefined}
+      className={clsx(
+        'min-h-16 flex items-center justify-between rounded-3xl px-6 py-4 transition hover:bg-white/20 sm:px-8 sm:py-6',
+        current ? 'bg-white/20' : 'bg-white/[0.07]',
+      )}
     >
       {children}
-      <span className="absolute inset-y-0 -z-10 w-screen bg-neutral-900 opacity-0 transition group-odd:right-0 group-even:left-0 group-hover:opacity-100" />
+      <span aria-hidden="true" className="text-accent-300">
+        &rarr;
+      </span>
     </Link>
   )
 }
 
 function Navigation() {
   return (
-    <nav className="mt-px font-display text-5xl font-medium tracking-tight text-white">
-      {[navItems.slice(0, 2), navItems.slice(2, 4)].map((row) => (
-        <NavigationRow key={row[0].href}>
-          {row.map((item) => (
-            <NavigationItem key={item.href} href={item.href}>
-              {item.title}
-            </NavigationItem>
+    <nav
+      aria-label="Menu"
+      className="font-display text-3xl font-medium tracking-tight text-white sm:text-4xl"
+    >
+      <Container>
+        <ul role="list" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <NavigationItem href={item.href}>{item.title}</NavigationItem>
+            </li>
           ))}
-        </NavigationRow>
-      ))}
+        </ul>
+      </Container>
     </nav>
   )
 }
@@ -219,7 +232,7 @@ function RootLayoutInner({ children }: { children: React.ReactNode }) {
     <MotionConfig transition={shouldReduceMotion ? { duration: 0 } : undefined}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-neutral-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-neutral-950"
       >
         Skip to content
       </a>
@@ -268,8 +281,10 @@ function RootLayoutInner({ children }: { children: React.ReactNode }) {
                 }}
               />
             </div>
-            <Navigation />
-            <div className="relative bg-neutral-950 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-neutral-800">
+            <div className="bg-neutral-950">
+              <Navigation />
+            </div>
+            <div className="relative bg-neutral-950">
               <Container>
                 <div className="grid grid-cols-1 gap-y-10 pb-16 pt-10 sm:grid-cols-2 sm:pt-16">
                   <div>
@@ -286,7 +301,7 @@ function RootLayoutInner({ children }: { children: React.ReactNode }) {
                       </Button>
                       <Link
                         href="/contact"
-                        className="text-sm font-semibold text-white underline-offset-4 hover:underline"
+                        className="min-h-11 inline-flex items-center text-sm font-semibold text-white underline underline-offset-4"
                       >
                         Or send us a note
                       </Link>
@@ -308,7 +323,9 @@ function RootLayoutInner({ children }: { children: React.ReactNode }) {
       <motion.div
         layout
         style={{ borderTopLeftRadius: 40, borderTopRightRadius: 40 }}
-        className="relative flex flex-auto overflow-hidden bg-paper pt-14"
+        className="relative flex flex-auto overflow-clip bg-paper pt-14"
+        aria-hidden={expanded ? 'true' : undefined}
+        inert={expanded}
       >
         <motion.div
           layout

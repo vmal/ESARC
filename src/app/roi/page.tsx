@@ -84,18 +84,18 @@ function WorkflowTypes() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="font-display text-base font-semibold tracking-wider text-neutral-950">
+        <h2 className="flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
+          <span aria-hidden="true" className="h-px w-8 bg-current" />
           Workflow coverage
         </h2>
         <p className="mt-4 max-w-3xl font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
           Model the AI surface you are actually considering.
         </p>
       </FadeIn>
-      <FadeInStagger className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <FadeInStagger className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {workflowPresets.map((workflow) => (
           <FadeIn key={workflow.slug}>
-            <div className="border-t border-neutral-950/10 pt-6">
-              <span className="block h-px w-12 -translate-y-[25px] bg-accent" />
+            <div className="h-full rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5">
               <h3 className="font-display text-lg font-semibold text-neutral-950">
                 {workflow.name}
               </h3>
@@ -114,22 +114,22 @@ function FormulaSection() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="font-display text-base font-semibold tracking-wider text-neutral-950">
+        <h2 className="flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
+          <span aria-hidden="true" className="h-px w-8 bg-current" />
           Transparent math
         </h2>
         <p className="mt-4 max-w-3xl font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
           The model separates time, rework, opportunity cost, and risk.
         </p>
       </FadeIn>
-      <FadeInStagger className="mt-16 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <FadeInStagger className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {formulas.map((item) => (
-          <FadeIn key={item.label}>
-            <div className="border-t border-neutral-950/10 pt-6">
-              <span className="block h-px w-12 -translate-y-[25px] bg-accent" />
+          <FadeIn key={item.label} className="h-full">
+            <div className="h-full rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5">
               <h3 className="font-display text-lg font-semibold text-neutral-950">
                 {item.label}
               </h3>
-              <p className="mt-3 font-mono text-xs uppercase tracking-wider text-neutral-500">
+              <p className="mt-3 font-condensed text-sm font-semibold uppercase tracking-wide text-neutral-500">
                 {item.formula}
               </p>
               <p className="mt-3 text-sm text-neutral-600">{item.body}</p>
@@ -145,18 +145,18 @@ function FAQ() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="font-display text-base font-semibold tracking-wider text-neutral-950">
+        <h2 className="flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
+          <span aria-hidden="true" className="h-px w-8 bg-current" />
           Calculator FAQ
         </h2>
         <p className="mt-4 max-w-3xl font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
           What the estimate can and cannot tell you.
         </p>
       </FadeIn>
-      <FadeInStagger className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
+      <FadeInStagger className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {faq.map((item) => (
-          <FadeIn key={item.q}>
-            <div className="border-t border-neutral-950/10 pt-6">
-              <span className="block h-px w-12 -translate-y-[25px] bg-accent" />
+          <FadeIn key={item.q} className="h-full">
+            <div className="h-full rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5">
               <h3 className="font-display text-lg font-semibold text-neutral-950">
                 {item.q}
               </h3>

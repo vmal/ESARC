@@ -1,0 +1,159 @@
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'IoT telemetry pipeline architecture, Modbus to cloud',
+  description:
+    'How we design an IoT telemetry pipeline: Modbus RS485 gateways, edge buffering, idempotent ingest, device identity, observability and fault handling.',
+  author: {
+    name: 'Bhimesh Chauhan',
+    role: 'Partner and principal engineer, ESARC',
+    image: { src: '/bhimesh.jpg', width: 96, height: 96 },
+    id: 'https://esarc.dev/about#bhimesh',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/iot-telemetry-pipeline-architecture' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/iot-telemetry-pipeline-architecture',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+A telemetry pipeline for a fleet of devices has to survive bad networks, duplicate messages and misbehaving hardware. We recommend five rules: poll field hardware (Modbus RS485 and similar) from a gateway you control, buffer on disk at the edge, make the ingest API idempotent, give every device its own identity, and treat faults as data you model and alert on. Keep real-time control on the device; the cloud observes and commands, it does not run the loop.
+
+This note is general engineering guidance. If you want it applied to your hardware, see our [IoT and robotics software](/solutions/iot-and-robotics-software) page.
+
+## The shape of the pipeline
+
+```text
+ sensors / actuators
+        | Modbus RTU over RS485 (serial, half-duplex)
+        v
+ +-----------------+      +---------------------+
+ | edge gateway    |      | local buffer        |
+ | poll + decode   |----->| append-only on disk |
+ | local control   |      +----------+----------+
+ +-----------------+                 | batches over TLS
+                                     v
+                          +---------------------+
+                          | ingest API          |
+                          | auth, dedupe, ack   |
+                          +----------+----------+
+                                     v
+                    +----------------+---------------+
+                    | queue / log    | device registry|
+                    +--------+-------+----------------+
+                             v
+                  time-series store + fault/state tables
+                             v
+                    dashboards, alerts, command API
+```
+
+Every box exists because a real failure mode needs it. We will go through them in the order the data travels.
+
+## Modbus RS485 gateways
+
+Modbus is an old, simple request-response protocol. A client (the master) asks a numbered server (the slave) to read or write registers or coils, and the server replies. RS485 is a serial link that lets several devices share one pair of wires. Together they are common in industrial and embedded equipment, and they have properties that shape the software:
+
+- The bus is half-duplex and has one master. Only one conversation happens at a time, so polling speed is a budget you spend across all devices.
+- Replies can time out, arrive corrupted (the CRC check fails) or return an exception code. All three are normal.
+- Registers are raw integers. Scaling, units, signedness and multi-register values such as 32-bit floats are defined in the device manual, and byte and word order varies between vendors.
+
+We recommend a small gateway process that owns the bus. It keeps a register map per device type as data, not code, polls on a schedule, decodes to engineered units and stamps each reading with the time it was read on the gateway. Do not let several processes open the serial port. Do not poll everything at the fastest possible rate: separate fast-changing values from slow ones, and back off a device that keeps timing out so one dead unit does not starve the rest of the bus.
+
+Decoding belongs at the edge for a practical reason: you want to log a reading as "temperature, 4.2, degrees C, read at 10:31:07" and keep the raw register values alongside it while you are still learning the device.
+
+## Edge buffering
+
+Connectivity is the first assumption to drop. Cellular links, shop wifi and power cuts mean the gateway will regularly be unable to reach the cloud, sometimes for hours.
+
+We recommend an append-only buffer on local disk. The gateway writes every reading to the buffer first, then a separate sender drains it in batches. A reading leaves the buffer only after the server has acknowledged it. Some design points:
+
+- Give each reading a monotonically increasing sequence number per device, plus the device ID. That pair becomes the idempotency key.
+- Bound the buffer. Decide in advance what is dropped when the disk is full: usually the oldest high-frequency samples first, never fault events.
+- Send with exponential backoff and jitter, so a whole fleet coming back online does not hit the API at the same instant.
+- Survive a power cut mid-write. Use a store with atomic commits rather than a hand-rolled file format.
+
+## Idempotent ingest
+
+A buffer that retries guarantees one thing: the server will see duplicates. A sender that gets no acknowledgement cannot know whether the batch arrived, so it must send it again.
+
+The fix is to make the ingest endpoint idempotent. Each reading carries a stable key, such as device ID plus sequence number. The server stores readings with a unique constraint on that key and treats a repeat as success. The response lists what was accepted, and the gateway deletes exactly those from its buffer.
+
+Two more rules. Validate and reject malformed payloads loudly, with a reason the device can log. And accept out-of-order data: a gateway replaying yesterday's buffer after an outage will deliver old timestamps, so aggregates must be computable after the fact rather than only on arrival.
+
+## Device identity
+
+"Which unit sent this?" has to be answered cryptographically, not by a field in the payload. We recommend a unique credential per device, such as a client certificate or a per-device token, provisioned at manufacture or first setup and stored where it cannot be casually copied off the unit.
+
+That buys you three things: you can revoke one stolen or misbehaving device without touching the fleet, you can rate-limit per device, and you can trust the device ID in your data. Keep a device registry that records hardware type, firmware version, site and state (provisioned, active, decommissioned). Everything else in the system, from the register map to the alert rules, hangs off that record.
+
+## Fault handling
+
+Fleets are never healthy all at once, so faults must be first-class. We separate four kinds:
+
+| Fault | Example | Where it is detected |
+| --- | --- | --- |
+| Bus fault | Device not answering, CRC errors | Gateway |
+| Device fault | A fault code in a register | Gateway, from the register map |
+| Data fault | Value out of physical range or frozen | Gateway and server |
+| Silence | No data from a device or gateway at all | Server |
+
+The last one matters most and is the easiest to miss. A dead gateway sends nothing, so nothing can report that it is dead. The server has to track a last-seen time per device and alert when it passes a threshold. Model fault states as their own table with open and close times, so you can ask how long a unit was faulted, not just whether it is now.
+
+Commands need the same care. A command to a device should have an ID, a state (queued, sent, acknowledged, failed or expired) and a timeout. If the device is offline, decide whether the command should wait or expire; a stale "open valve" instruction that fires an hour later is a hazard.
+
+## Observability
+
+Instrument the pipeline itself, not just the devices:
+
+- Gateway: poll success rate per device, bus error counts, buffer depth and age of the oldest unsent reading.
+- Ingest: request rate, rejection reasons, duplicate rate and acknowledgement latency.
+- Fleet: devices by state, devices silent past threshold, firmware version spread.
+
+Buffer depth and oldest-unsent age are the most useful early warnings. They rise before anyone notices missing data.
+
+## What we'd do
+
+1. Start with one device type and write its register map as data.
+2. Build the gateway with a disk buffer and sequence numbers before building any dashboard.
+3. Make ingest idempotent from the first commit, with a unique key and tests that send the same batch twice.
+4. Issue per-device credentials from day one, even for prototypes.
+5. Add last-seen alerting and a faults table before adding charts.
+6. Keep control loops on the device and test the cloud-down case on purpose.
+
+For the device-side half of this story, read [robotics and embedded software architecture](/insights/robotics-embedded-software-architecture). For where the data goes next, see [data platforms for small teams](/insights/data-platform-for-small-teams).
+
+## FAQ
+
+### Do I need a message queue between ingest and storage?
+
+Often yes, but not on day one. A queue or log absorbs bursts and lets you replay after a bug. For a small fleet, a database with a unique constraint may be enough at first. Add the queue when you need replay or when write spikes hurt.
+
+### Where should unit conversion happen?
+
+At the gateway, while keeping the raw register values. You get clean data downstream and can fix a wrong scale factor by reprocessing the raw values.
+
+### How often should we poll?
+
+As slowly as the use case allows. Separate fast-changing values from slow ones, and measure how long a full poll cycle takes on your bus before promising a rate.
+
+### Is MQTT better than HTTPS for ingest?
+
+Either can work. MQTT suits constrained devices and push to the device; HTTPS batches are simpler to secure, rate-limit and debug. The idempotency and buffering rules are identical.
+
+## Work with us
+
+ESARC builds telemetry, remote control and fleet monitoring software, including Modbus RS485 integration. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

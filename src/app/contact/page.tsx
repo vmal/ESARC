@@ -30,7 +30,7 @@ function TextInput({
         id={id}
         {...props}
         placeholder=" "
-        className="peer block w-full border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-neutral-950 focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
+        className="peer block w-full border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-accent focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
       />
       <label
         htmlFor={id}
@@ -58,7 +58,7 @@ function SelectInput({
         id={id}
         {...props}
         defaultValue=""
-        className="peer block w-full appearance-none border border-neutral-300 bg-transparent px-6 pb-4 pt-9 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-neutral-950 focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
+        className="peer block w-full appearance-none border border-neutral-300 bg-transparent px-6 pb-4 pt-9 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-accent focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
       >
         <option value="" disabled hidden></option>
         {options.map((opt) => (
@@ -69,7 +69,7 @@ function SelectInput({
       </select>
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-6 top-3 text-xs font-semibold text-neutral-950"
+        className="pointer-events-none absolute left-6 top-3 text-sm font-semibold text-neutral-950"
       >
         {label}
       </label>
@@ -97,7 +97,7 @@ function TextArea({
         rows={4}
         {...props}
         placeholder=" "
-        className="peer block w-full resize-y border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-neutral-950 focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
+        className="peer block w-full resize-y border border-neutral-300 bg-transparent px-6 pb-4 pt-12 text-base/6 text-neutral-950 ring-4 ring-transparent transition focus:border-accent focus:outline-none focus:ring-accent/40 group-first:rounded-t-2xl group-last:rounded-b-2xl"
       />
       <label
         htmlFor={id}
@@ -112,10 +112,14 @@ function TextArea({
 function ContactForm({
   renderedAt,
   turnstileSiteKey,
+  hasError,
 }: {
   renderedAt: number
   turnstileSiteKey?: string
+  hasError?: boolean
 }) {
+  // The server reports errors as one message above the form (#form-error).
+  let invalid = hasError ? { 'aria-describedby': 'form-error' } : undefined
   return (
     <FadeIn className="lg:order-last">
       <form action="/api/contact" method="POST">
@@ -127,20 +131,32 @@ function ContactForm({
           within one business day.
         </p>
         <div className="isolate mt-6 -space-y-px rounded-2xl bg-white/50">
-          <TextInput label="Name" name="name" autoComplete="name" required />
+          <TextInput
+            label="Name"
+            name="name"
+            autoComplete="name"
+            required
+            {...invalid}
+          />
           <TextInput
             label="Work email"
             type="email"
             name="email"
             autoComplete="email"
             required
+            {...invalid}
           />
           <TextInput
             label="Company (optional)"
             name="company"
             autoComplete="organization"
           />
-          <TextArea label="What do you want to build?" name="message" required />
+          <TextArea
+            label="What do you want to build?"
+            name="message"
+            required
+            {...invalid}
+          />
           <SelectInput
             label="When would you like to start? (optional)"
             name="timeline"
@@ -170,9 +186,7 @@ function ContactForm({
           </label>
         </div>
         <input type="hidden" name={RENDERED_AT_FIELD} value={renderedAt} />
-        {turnstileSiteKey && (
-          <TurnstileWidget siteKey={turnstileSiteKey} />
-        )}
+        {turnstileSiteKey && <TurnstileWidget siteKey={turnstileSiteKey} />}
         <Button type="submit" className="mt-10">
           Send
         </Button>
@@ -232,11 +246,15 @@ function ContactDetails() {
             A partner reads every message and replies within one business day.
           </li>
           <li>
-            <span className="font-semibold text-neutral-950">2. A short call.</span>{' '}
+            <span className="font-semibold text-neutral-950">
+              2. A short call.
+            </span>{' '}
             Thirty minutes, free, to understand what you want to build.
           </li>
           <li>
-            <span className="font-semibold text-neutral-950">3. A next step.</span>{' '}
+            <span className="font-semibold text-neutral-950">
+              3. A next step.
+            </span>{' '}
             If it&rsquo;s a fit, we suggest a next step, usually a one-week
             discovery ({discoveryPrice}, credited to your sprint).
           </li>
@@ -254,7 +272,7 @@ function ContactDetails() {
 }
 
 const description =
-  'Tell us what you want to build, or book a free 30-minute call. A senior AI engineering team in Vancouver. We reply within one business day.'
+  'Tell us what you want to build, or book a free 30-minute call. A senior software, AI and robotics studio in Vancouver. We reply within one business day.'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -291,7 +309,7 @@ const contactJsonLd = {
       email: siteConfig.contactEmail,
       availableLanguage: ['English'],
       areaServed: ['US', 'CA'],
-      url: siteConfig.bookingUrl,
+      url: `https://esarc.dev${siteConfig.bookingUrl}`,
     },
   },
 }
@@ -300,8 +318,18 @@ const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://esarc.dev' },
-    { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://esarc.dev/contact' },
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://esarc.dev',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Contact',
+      item: 'https://esarc.dev/contact',
+    },
   ],
 }
 
@@ -316,12 +344,12 @@ export default async function Contact({
     params.error === 'invalid'
       ? 'Please fill in your name, a valid email address and what you want to build.'
       : params.error === 'links'
-        ? `Please send fewer links in your message, or email ${siteConfig.contactEmail}.`
-        : params.error === 'verify'
-          ? `We couldn’t verify you’re human. Please try again, or email ${siteConfig.contactEmail}.`
-          : params.error
-        ? `Something went wrong and your message wasn’t sent. Please try again, or email ${siteConfig.contactEmail}.`
-        : null
+      ? `Please send fewer links in your message, or email ${siteConfig.contactEmail}.`
+      : params.error === 'verify'
+      ? `We couldn’t verify you’re human. Please try again, or email ${siteConfig.contactEmail}.`
+      : params.error
+      ? `Something went wrong and your message wasn’t sent. Please try again, or email ${siteConfig.contactEmail}.`
+      : null
 
   return (
     <>
@@ -350,7 +378,10 @@ export default async function Contact({
         <div role="alert">
           {error && (
             <div className="mb-12 rounded-2xl border border-red-700/40 bg-red-50 p-6">
-              <p className="font-display text-base font-semibold text-red-800">
+              <p
+                id="form-error"
+                className="font-display text-base font-semibold text-red-800"
+              >
                 {error}
               </p>
             </div>
@@ -360,6 +391,7 @@ export default async function Contact({
           <ContactForm
             renderedAt={Date.now()}
             turnstileSiteKey={process.env.TURNSTILE_SITE_KEY}
+            hasError={Boolean(error)}
           />
           <ContactDetails />
         </div>

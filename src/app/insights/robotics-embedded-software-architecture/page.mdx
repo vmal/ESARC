@@ -1,0 +1,151 @@
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'Robotics and embedded software architecture',
+  description:
+    'Robotics and embedded software practice: real-time control apart from the cloud, safety layers, OTA updates, simulation and hardware-in-the-loop testing.',
+  author: {
+    name: 'Bhimesh Chauhan',
+    role: 'Partner and principal engineer, ESARC',
+    image: { src: '/bhimesh.jpg', width: 96, height: 96 },
+    id: 'https://esarc.dev/about#bhimesh',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/robotics-embedded-software-architecture' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/robotics-embedded-software-architecture',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+Keep hard real-time control on the device and keep the cloud out of the control loop. Put safety behaviour in a small, separate, heavily tested layer that does not depend on the network or on the rest of the software. Ship updates over the air with signing, staged rollout and automatic rollback. Test in layers: unit tests on the host, simulation, then hardware-in-the-loop, then the real machine. This note is general engineering practice, not a description of any particular product.
+
+For the software around devices, see our [IoT and robotics software](/solutions/iot-and-robotics-software) page.
+
+## Separate the loops by time scale
+
+A robot or a connected machine runs several loops at once, with very different timing needs:
+
+```text
+  cloud / apps      minutes to days   fleet, analytics, config, commands
+        ^
+        | intermittent network
+        v
+  application       10 ms to seconds  behaviours, state machines, planning
+        ^
+        |
+        v
+  real-time control microseconds to   motor loops, sensor reads, interlocks
+  + safety layer    milliseconds      (deterministic, on the device)
+```
+
+Rules that follow from this picture:
+
+- **Never close a control loop over the network.** Latency and loss are unbounded. The cloud sets targets and policies; the device executes them.
+- **Each layer degrades gracefully when the one above disappears.** If the network drops, the device continues its current task safely or stops, according to a behaviour you chose in advance.
+- **Deterministic work gets deterministic scheduling.** Use a microcontroller or a real-time operating system, or a real-time kernel configuration on a Linux-class board, for loops with hard deadlines. General-purpose threads with garbage collection or dynamic allocation do not belong in them.
+
+A common and workable split is a microcontroller running the control and safety logic, talking to a Linux-class computer that runs higher-level behaviour and the connectivity software. The two exchange messages over a well-defined, versioned protocol.
+
+## Safety is a design, not a feature
+
+Safety requirements depend on the machine and the applicable standards, and they can be legally significant. If your product can injure people or damage property, involve a qualified safety engineer early and design to the relevant standards. In general terms, we recommend:
+
+- **A small safety layer.** The fewer lines it has, the easier it is to reason about, review and test. Keep application code out of it.
+- **Independent of the network and the main application.** An emergency stop should work if the cloud is gone and the application has crashed.
+- **Fail to a safe state.** Define what safe means per machine: power off, brake, hold, retract. Loss of a heartbeat, a sensor fault or an out-of-range value should drive it there.
+- **Watchdogs.** A hardware watchdog resets a stuck processor; software watchdogs between components detect a silent peer.
+- **Limits enforced at the lowest level.** Speed, torque, temperature and range limits should be checked where the commands are executed, not only where they are issued. A cloud command asking for something out of range must be refused locally.
+- **Command hygiene.** Commands have IDs, expiry times and acknowledgements. A stale command that arrives late must not execute.
+
+## Hardware abstraction and interfaces
+
+Put a hardware abstraction layer between application logic and drivers. Application code should call "read temperature" or "set valve", not talk to a register. That lets you run the same logic against a simulator, a test rig and real hardware. For buses such as Modbus RS485, CAN or I2C, keep register maps and message definitions as data, with version numbers, rather than scattering constants through code. See [IoT telemetry pipeline architecture](/insights/iot-telemetry-pipeline-architecture) for the gateway side of that.
+
+## Over-the-air updates
+
+Updating devices in the field is a necessary risk. Design for it from the first board:
+
+- **Signed images.** Devices verify a signature before accepting an update, with keys that are protected and can be rotated.
+- **A/B partitions or equivalent.** Write the new image to the inactive slot, boot into it, and keep the old one as a fallback.
+- **Health check and automatic rollback.** If the new version does not report healthy within a time limit, revert without human involvement.
+- **Staged rollout.** Update a small group first, watch fleet health, then widen. Make it possible to halt the rollout.
+- **Compatibility windows.** Cloud and device protocol versions must overlap, because devices update at different times.
+- **Power-loss safety.** Interrupted updates must not brick the device. Test by cutting power at random points.
+- **Know what is deployed.** Keep a registry of hardware revision and firmware version per device, and report them in telemetry.
+
+Do not ship a device that cannot be updated, and do not ship one that can be updated by anyone.
+
+## Testing: simulation and hardware-in-the-loop
+
+Hardware is slow and scarce, so test in layers and move up only when the cheaper layer passes:
+
+1. **Unit tests on the host.** Pure logic, such as state machines and parsers, runs on a laptop and in CI. Design for this by keeping logic free of hardware calls.
+2. **Software-in-the-loop simulation.** Run the control software against a model of the machine and its environment. Simulation lets you test dangerous or rare cases, such as sensor failures and out-of-range values, safely and repeatably, and run thousands of scenarios in CI. Remember that a simulator is a model; it is wrong in ways you will discover on hardware.
+3. **Hardware-in-the-loop (HIL).** The real controller runs against simulated or emulated inputs and outputs on a bench rig. This tests real timing, real drivers and real peripherals without risking the machine. Automate it so every merge can run on the rig.
+4. **Integration on the real machine**, with guarded procedures and an emergency stop within reach.
+5. **Field monitoring.** Telemetry and fault reporting close the loop on what the lab did not predict.
+
+Fault injection belongs in layers two and three: unplug the sensor, corrupt the message, drop the network, cut the power. If you have not tested a failure, you do not know how the machine behaves in it.
+
+Treat recorded real-world data as test input. Replaying a captured sensor log through the software is a cheap, valuable regression test.
+
+## Observability on devices
+
+Devices need to explain themselves remotely. Log with levels and rate limits, keep a small ring buffer of recent events that is uploaded on a fault, and report health metrics such as uptime, reset reasons, temperature and free storage. Reset reason is gold: it tells you whether a restart was a power loss, a watchdog or a crash.
+
+## Common mistakes
+
+- Putting cloud calls in the control path.
+- Letting the application layer own safety limits.
+- Treating OTA as a later problem.
+- Testing only the happy path on the bench.
+- No record of which firmware runs where.
+- Hard-coding hardware details through the code base, which makes simulation impossible.
+
+## What we'd do
+
+1. Draw the time-scale layers and state what each does when the layer above is gone.
+2. Isolate a small safety layer and enforce limits at the executor.
+3. Build the hardware abstraction layer first, so simulation is possible.
+4. Design signed, rollback-capable OTA before the first field unit.
+5. Automate host tests, simulation and HIL in CI, with fault injection.
+6. Report firmware version, reset reason and faults in telemetry.
+7. Bring in a qualified safety engineer where harm is possible.
+
+For the app side of device control, read [mobile app architecture and offline-first sync](/insights/mobile-app-architecture-offline-first).
+
+## FAQ
+
+### Can I run robot control in the cloud?
+
+Not the tight loops. Use the cloud for planning, fleet management, analytics and configuration, and keep anything with a deadline on the device.
+
+### Do I need an RTOS?
+
+If you have hard deadlines and a microcontroller, usually yes or a bare-metal scheduler. On Linux-class boards you can use real-time configurations for softer deadlines, but isolate truly critical loops on a microcontroller.
+
+### How much simulation is enough?
+
+Enough that the dangerous and rare cases are exercised before they meet hardware. Start with the failures that would hurt most.
+
+### Is hardware-in-the-loop expensive?
+
+A basic rig can be modest: the real controller, a few instruments and scripts. The cost is usually repaid the first time it catches a timing bug before the field does.
+
+## Work with us
+
+ESARC builds the software around devices, from telemetry and remote control to fleet monitoring. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

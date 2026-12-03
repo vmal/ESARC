@@ -1,20 +1,30 @@
 # ESARC
 
-> We don't build AI slop. We use AI to move fast. ESARC is a senior AI engineering team in Vancouver, Canada, building production AI products for startups and small teams across North America. Agent-built, partner-reviewed: AI agents write the code in parallel, and a partner reviews every change before it ships.
+> We use AI to move fast. Senior engineers make it right. ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building production software, AI and device products for startups and small teams across North America. Agent-built, partner-reviewed: AI agents write the code in parallel, and a partner reviews every change before it ships.
 
-Last updated: 2026-10-19
+Last updated: 2026-11-02
 
-ESARC is Vaibhav Malhotra (founder and partner, principal AI engineer) and Bhimesh Chauhan (partner, principal AI engineer). We build AI agents and voice agents, search and answers over your data (RAG), and make existing AI reliable with evals, monitoring and cost control. We work remotely on Pacific time and reply within one business day.
+ESARC is Vaibhav Malhotra (founder and partner, principal AI engineer) and Bhimesh Chauhan (partner, principal AI engineer). We build software products, device and robotics software (IoT telemetry and control, Modbus RS485 integrations), AI agents and voice agents, search and answers over your data (RAG), and make existing AI reliable with evals, monitoring and cost control. We work remotely on Pacific time and reply within one business day.
 
 ## How to work with us
 
-- [Free 30-minute call](https://esarc.dev/contact): Tell us what you want to build. We say honestly whether we're the right team.
+- [Free 30-minute call](https://esarc.dev/book): Tell us what you want to build. We say honestly whether we're the right team.
 - [Discovery week](https://esarc.dev/services#discovery): $2,500, one week. Turns your idea into a spec and a fixed quote. The fee is credited to your sprint.
 - [4-week pilot sprint](https://esarc.dev/services#pilot-sprint): $18K-$24K fixed price. One AI feature or workflow in production with real users.
 - [6-week MVP sprint](https://esarc.dev/services#mvp-sprint): $32K-$45K fixed price. A whole first version, live.
 - [Monthly retainer](https://esarc.dev/services#build-partner): $5K, $11K or $19K per month. Keep shipping every week. Cancel with 6 weeks' notice.
 - [Services and pricing](https://esarc.dev/services): The full offer, how an engagement runs, and FAQ.
 - [AI ROI calculator](https://esarc.dev/roi): Estimate whether one workflow is worth automating. Uses your numbers, not our prices.
+
+## Solutions
+
+- [Custom software development](https://esarc.dev/solutions/custom-software-development): Web apps, APIs and internal tools built from zero to production, with fixed-price sprints.
+- [Mobile app development](https://esarc.dev/solutions/mobile-app-development): React Native, Android and iOS apps with the API behind them, built offline-first where it matters.
+- [IoT and robotics software](https://esarc.dev/solutions/iot-and-robotics-software): Device telemetry, remote control and fleet monitoring, including Modbus RS485 integration.
+- [AI agents and voice agents](https://esarc.dev/solutions/ai-agents-and-voice-agents): Agents that use your tools, and voice agents that answer calls, with evals and tracing.
+- [Data platforms](https://esarc.dev/solutions/data-platforms): Ingest, storage, modelling and serving for small teams, with lineage and predictable cost.
+- [RAG and enterprise search](https://esarc.dev/solutions/rag-and-enterprise-search): Cited answers over your own documents and data, with retrieval measured by evals.
+- [All solutions](https://esarc.dev/solutions)
 
 ## Selected work
 
@@ -35,6 +45,14 @@ ESARC is Vaibhav Malhotra (founder and partner, principal AI engineer) and Bhime
 - [How do voice agents earn ROI in real operations?](https://esarc.dev/insights/voice-agent-roi)
 - [What is the ROI of an AI eval harness?](https://esarc.dev/insights/eval-harness-roi)
 - [Should you hire an AI engineer or use an AI consultancy?](https://esarc.dev/insights/ai-consultancy-vs-hiring)
+- [IoT telemetry pipeline architecture, Modbus to cloud](https://esarc.dev/insights/iot-telemetry-pipeline-architecture)
+- [Agent-built, partner-reviewed engineering with AI](https://esarc.dev/insights/agent-built-partner-reviewed)
+- [Modular monolith first: first-version architecture](https://esarc.dev/insights/modular-monolith-first-version-architecture)
+- [How much does custom software cost?](https://esarc.dev/insights/how-much-does-custom-software-cost)
+- [RAG architecture that doesn't hallucinate](https://esarc.dev/insights/rag-architecture-that-doesnt-hallucinate)
+- [Mobile app architecture: React Native, offline-first](https://esarc.dev/insights/mobile-app-architecture-offline-first)
+- [A data platform for small teams](https://esarc.dev/insights/data-platform-for-small-teams)
+- [Robotics and embedded software architecture](https://esarc.dev/insights/robotics-embedded-software-architecture)
 
 ## About
 

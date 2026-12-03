@@ -7,6 +7,7 @@ import { DraftBadge } from '@/components/DraftBadge'
 import { FadeIn, FadeInStagger } from '@/components/FadeIn'
 import { JsonLd } from '@/components/JsonLd'
 import { PageIntro } from '@/components/PageIntro'
+import { SectionHeader } from '@/components/home/SectionHeader'
 import {
   type EngagementPackage,
   engagementGroups,
@@ -64,7 +65,7 @@ function Includes({ items }: { items: Array<string> }) {
         <li key={item} className="flex gap-x-3">
           <span
             aria-hidden="true"
-            className="mt-2.5 h-1 w-3 flex-none bg-accent"
+            className="mt-2.5 h-1 w-3 flex-none rounded-full bg-accent"
           />
           <span>{item}</span>
         </li>
@@ -78,16 +79,16 @@ const [sprints, monthly] = engagementGroups
 function Offers() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
-      <div className="space-y-24">
+      <div className="space-y-8 sm:space-y-10">
         {sprints.packages.map((pkg) => (
           <FadeIn key={pkg.id}>
             <article
               id={pkg.id}
-              className="scroll-mt-32 border-t border-neutral-950/10 pt-12"
+              className="scroll-mt-32 rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5 sm:p-10"
             >
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-3 lg:gap-16">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                  <p className="font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
                     {pkg.duration}
                   </p>
                   <h2 className="mt-3 font-display text-3xl font-semibold text-neutral-950">
@@ -112,12 +113,9 @@ function Offers() {
         ))}
 
         <FadeIn>
-          <article
-            id="build-partner"
-            className="scroll-mt-32 border-t border-neutral-950/10 pt-12"
-          >
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">
+          <article id="build-partner" className="scroll-mt-32">
+            <div className="mt-10 max-w-2xl sm:mt-16">
+              <p className="font-condensed text-sm font-semibold uppercase tracking-wide text-accent">
                 Month to month
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold text-neutral-950">
@@ -131,7 +129,7 @@ function Offers() {
               {monthly.packages.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className="rounded-3xl border border-neutral-950/10 p-6"
+                  className="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-neutral-950/5"
                 >
                   <h3 className="font-display text-lg font-semibold text-neutral-950">
                     {pkg.name}
@@ -142,9 +140,7 @@ function Offers() {
                   <div className="mt-4">
                     <Price pkg={pkg} />
                   </div>
-                  <p className="mt-4 text-sm text-neutral-700">
-                    {pkg.bestFor}
-                  </p>
+                  <p className="mt-4 text-sm text-neutral-700">{pkg.bestFor}</p>
                   <div className="mt-4">
                     <Includes items={pkg.includes} />
                   </div>
@@ -177,7 +173,9 @@ const steps = [
   },
   {
     title: 'Discovery week',
-    body: `${priceOf('discovery').label}, credited to your sprint. We turn the idea into a spec, an eval plan and a fixed quote.`,
+    body: `${
+      priceOf('discovery').label
+    }, credited to your sprint. We turn the idea into a spec, an eval plan and a fixed quote.`,
   },
   {
     title: 'Build in weekly cycles',
@@ -195,30 +193,30 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <Container className="mt-24 sm:mt-32 lg:mt-40">
-      <section id="how-it-works" className="scroll-mt-32">
-        <FadeIn>
-          <h2 className="font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
-            How an engagement runs
-          </h2>
-        </FadeIn>
-        <FadeInStagger className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-          {steps.map((step, index) => (
-            <FadeIn key={step.title}>
-              <div className="border-t border-neutral-950/10 pt-6">
-                <p className="font-mono text-sm font-semibold text-accent">
-                  {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3 className="mt-3 font-display text-lg font-semibold text-neutral-950">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-sm text-neutral-600">{step.body}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </FadeInStagger>
-      </section>
-    </Container>
+    <div className="mx-3 mt-24 rounded-[2.5rem] bg-blueprint py-20 sm:mx-6 sm:mt-32 sm:py-28 lg:mt-40">
+      <Container>
+        <section id="how-it-works" className="scroll-mt-32">
+          <FadeIn>
+            <SectionHeader title="How an engagement runs" sheet="02" />
+          </FadeIn>
+          <FadeInStagger className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((step, index) => (
+              <FadeIn key={step.title}>
+                <div className="h-full rounded-3xl bg-white/70 p-6 shadow-sm ring-1 ring-neutral-950/5">
+                  <p className="font-condensed text-sm font-semibold text-accent">
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <h3 className="mt-3 font-display text-lg font-semibold text-neutral-950">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm text-neutral-600">{step.body}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </FadeInStagger>
+        </section>
+      </Container>
+    </div>
   )
 }
 
@@ -229,7 +227,17 @@ const faq: Array<{
 }> = [
   {
     q: 'How much does it cost?',
-    a: `A discovery week is ${priceOf('discovery').label} and is credited to your sprint. A 4-week pilot sprint is ${priceOf('pilot-sprint').label} and a 6-week MVP sprint is ${priceOf('mvp-sprint').label}, at a fixed price agreed before we start. Monthly retainers are ${priceOf('fractional-ai-lead').label}, ${priceOf('build-partner').label} or ${priceOf('full-time-build-partner').label}.`,
+    a: `A discovery week is ${
+      priceOf('discovery').label
+    } and is credited to your sprint. A 4-week pilot sprint is ${
+      priceOf('pilot-sprint').label
+    } and a 6-week MVP sprint is ${
+      priceOf('mvp-sprint').label
+    }, at a fixed price agreed before we start. Monthly retainers are ${
+      priceOf('fractional-ai-lead').label
+    }, ${priceOf('build-partner').label} or ${
+      priceOf('full-time-build-partner').label
+    }.`,
   },
   {
     q: 'Where are you based?',
@@ -243,7 +251,10 @@ const faq: Array<{
   {
     q: 'Do you build voice agents?',
     a: 'Yes. We have shipped voice agents that answer inbound calls, book tours and run across many client organizations, with evals that catch regressions before a release.',
-    link: { href: '/work/stuf-sidney-ai', label: 'See the Sidney voice AI case study' },
+    link: {
+      href: '/work/stuf-sidney-ai',
+      label: 'See the Sidney voice AI case study',
+    },
   },
   {
     q: 'Should I hire an engineer or work with a consultancy?',
@@ -291,14 +302,12 @@ function FAQ() {
   return (
     <Container className="mt-24 sm:mt-32 lg:mt-40">
       <FadeIn>
-        <h2 className="font-display text-3xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-4xl">
-          Common questions
-        </h2>
+        <SectionHeader title="Common questions" sheet="03" />
       </FadeIn>
       <FadeInStagger className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
         {faq.map((item) => (
           <FadeIn key={item.q}>
-            <div className="border-t border-neutral-950/10 pt-6">
+            <div className="h-full rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-950/5">
               <h3 className="font-display text-lg font-semibold text-neutral-950">
                 {item.q}
               </h3>
@@ -348,7 +357,7 @@ function offerJsonLd(pkg: EngagementPackage) {
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  serviceType: 'Applied AI engineering',
+  serviceType: 'Software, AI and robotics engineering',
   name: 'ESARC services and pricing',
   description,
   provider: { '@id': 'https://esarc.dev/#org' },

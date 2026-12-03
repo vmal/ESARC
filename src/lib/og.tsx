@@ -3,8 +3,7 @@ import { ImageResponse } from 'next/og'
 export const ogSize = { width: 1200, height: 630 }
 export const ogContentType = 'image/png'
 
-const ACCENT = '#2C39FF'
-const INK = '#0A0A0A'
+const ACCENT = '#C93C0A'
 
 export function renderOgImage({
   eyebrow,
@@ -93,12 +92,9 @@ export function renderOgImage({
         >
           <span>{footer}</span>
           <span style={{ fontWeight: 600 }}>
-            AI engineering consultancy
+            Software, AI and robotics studio
           </span>
         </div>
-
-        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: `radial-gradient(circle at 85% 15%, rgba(255,255,255,0.18), transparent 50%)` }} />
-        <span style={{ display: 'none', color: INK }}>{INK}</span>
       </div>
     ),
     { ...ogSize },

@@ -191,7 +191,7 @@ export function RoiCalculator() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr]">
       <section
         aria-label="ROI inputs"
-        className="rounded-md border border-neutral-950/15 bg-white p-6 sm:p-8"
+        className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-neutral-950/5 sm:p-8"
       >
         <div>
           <p className="font-display text-sm font-semibold text-neutral-950">
@@ -210,6 +210,7 @@ export function RoiCalculator() {
               <button
                 key={workflow.slug}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setInputs((current) => ({
                     ...current,
@@ -222,13 +223,13 @@ export function RoiCalculator() {
                 className={
                   active
                     ? 'rounded border-2 border-accent bg-accent-50 p-4 text-left'
-                    : 'rounded border border-neutral-950/15 bg-paper p-4 text-left transition hover:border-neutral-950/40'
+                    : 'border-neutral-950/15 rounded border bg-paper p-4 text-left transition hover:border-neutral-950/40'
                 }
               >
                 <span className="block font-display text-sm font-semibold text-neutral-950">
                   {workflow.name}
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-neutral-600">
+                <span className="mt-1 block text-sm leading-5 text-neutral-600">
                   {workflow.description}
                 </span>
               </button>
@@ -289,17 +290,18 @@ export function RoiCalculator() {
               <button
                 key={risk.slug}
                 type="button"
+                aria-pressed={risk.slug === inputs.risk}
                 onClick={() => updateInput('risk', risk.slug)}
                 className={
                   risk.slug === inputs.risk
                     ? 'rounded border-2 border-accent bg-accent-50 p-4 text-left'
-                    : 'rounded border border-neutral-950/15 bg-paper p-4 text-left transition hover:border-neutral-950/40'
+                    : 'border-neutral-950/15 rounded border bg-paper p-4 text-left transition hover:border-neutral-950/40'
                 }
               >
                 <span className="block font-display text-sm font-semibold text-neutral-950">
                   {risk.name}
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-neutral-600">
+                <span className="mt-1 block text-sm leading-5 text-neutral-600">
                   {risk.description}
                 </span>
               </button>
@@ -310,7 +312,7 @@ export function RoiCalculator() {
 
       <section
         aria-label="ROI results"
-        className="rounded-md border border-neutral-950 bg-neutral-950 p-6 text-white sm:p-8"
+        className="rounded-3xl bg-neutral-950 p-6 text-white sm:p-8"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -328,7 +330,7 @@ export function RoiCalculator() {
               rework. It is not ESARC pricing.
             </p>
           </div>
-          <div className="rounded border border-white/15 px-4 py-3 text-sm">
+          <div className="border-white/15 rounded border px-4 py-3 text-sm">
             <p className="font-condensed text-sm font-medium text-neutral-400">
               Recommended first step
             </p>
@@ -341,7 +343,7 @@ export function RoiCalculator() {
           </div>
         </div>
 
-        <dl className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded border border-white/15 bg-white/15 sm:grid-cols-2 xl:grid-cols-3">
+        <dl className="border-white/15 bg-white/15 mt-8 grid grid-cols-1 gap-px overflow-hidden rounded border sm:grid-cols-2 xl:grid-cols-3">
           <ResultMetric
             label="Hours reclaimed"
             value={`${formatNumber(result.annualHoursReclaimed)} hrs`}
@@ -361,7 +363,7 @@ export function RoiCalculator() {
           <ResultMetric label="Confidence" value={`${result.confidence}%`} />
         </dl>
 
-        <div className="mt-8 rounded border border-white/15 p-5">
+        <div className="border-white/15 mt-8 rounded border p-5">
           <h2 className="font-display text-lg font-semibold">
             How the math works
           </h2>
@@ -397,7 +399,7 @@ export function RoiCalculator() {
           </dl>
         </div>
 
-        <div className="mt-8 rounded border border-white/15 p-5">
+        <div className="border-white/15 mt-8 rounded border p-5">
           <h2 className="font-display text-lg font-semibold">
             Why this first step
           </h2>
@@ -479,10 +481,10 @@ function Slider({
         max={max}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-3 w-full accent-accent"
+        className="mt-3 h-8 w-full cursor-pointer accent-accent"
         aria-label={label}
       />
-      <div className="mt-1 flex justify-between font-condensed text-xs tabular-nums text-neutral-500">
+      <div className="mt-1 flex justify-between font-condensed text-sm tabular-nums text-neutral-500">
         <span>
           {prefix}
           {min}
@@ -519,14 +521,14 @@ function FormulaRow({
   value: string
 }) {
   return (
-    <div className="grid grid-cols-[1fr_auto] gap-4 border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
-      <div>
-        <dt className="font-display text-sm font-semibold text-white">
-          {label}
-        </dt>
-        <dd className="mt-1 text-xs leading-5 text-neutral-400">{formula}</dd>
-      </div>
-      <dd className="text-right font-condensed text-base font-semibold tabular-nums text-white">{value}</dd>
+    <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-white/10 pt-4 first:border-t-0 first:pt-0">
+      <dt className="font-display text-sm font-semibold text-white">{label}</dt>
+      <dd className="col-start-1 text-sm leading-5 text-neutral-400">
+        {formula}
+      </dd>
+      <dd className="col-start-2 row-span-2 row-start-1 text-right font-condensed text-base font-semibold tabular-nums text-white">
+        {value}
+      </dd>
     </div>
   )
 }

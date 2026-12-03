@@ -82,13 +82,22 @@
     line-height: theme(fontSize.base[1].lineHeight);
   }
 
+  /* Wide tables scroll inside themselves on phones, not the page. */
+  @media (max-width: 639px) {
+    :where(table) {
+      display: block;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+  }
+
   :where(th) {
     font-weight: theme(fontWeight.semibold);
   }
 
   :where(thead th) {
     padding-bottom: theme(spacing.6);
-    border-bottom: 1px solid theme(colors.neutral.950);
+    border-bottom: 1px solid theme(colors.neutral.950 / 0.3);
   }
 
   :where(td) {

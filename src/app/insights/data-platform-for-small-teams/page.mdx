@@ -1,0 +1,163 @@
+export const article = {
+  date: '2026-11-02',
+  dateModified: '2026-11-02',
+  title: 'A data platform for small teams',
+  description:
+    'How a small team can build a data platform that stays reliable and cheap: ingest, storage, layered modelling, serving, lineage and cost control.',
+  author: {
+    name: 'Bhimesh Chauhan',
+    role: 'Partner and principal engineer, ESARC',
+    image: { src: '/bhimesh.jpg', width: 96, height: 96 },
+    id: 'https://esarc.dev/about#bhimesh',
+  },
+}
+
+export const metadata = {
+  title: article.title,
+  description: article.description,
+  alternates: { canonical: '/insights/data-platform-for-small-teams' },
+  openGraph: {
+    type: 'article',
+    url: '/insights/data-platform-for-small-teams',
+    title: article.title,
+    description: article.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: article.title,
+    description: article.description,
+  },
+}
+
+## TL;DR
+
+A small team's data platform should be boring and small: a few well-understood sources, one place where raw data lands, a layered model people query, a thin serving layer, and tests that notice when a source breaks. Start with the simplest storage that works, often Postgres, and move to a warehouse when volume or query patterns justify it. Track cost from the first month. Buy fewer tools than the vendor diagrams suggest, because every tool is something your team has to operate.
+
+Our [data platforms](/solutions/data-platforms) page describes how we apply this on projects.
+
+## Start from questions, not tools
+
+Write down the ten questions the business actually asks, such as "what was revenue by plan last month?" or "which customers are at risk?", and the decisions they inform. Work backwards to the data you need. A platform justified by named questions stays small. A platform justified by "we should be data-driven" grows without bound.
+
+## The layers
+
+```text
+ sources            land            model              serve
+ +-----------+    +-------+    +-----------------+   +-----------------+
+ | product DB|--->|       |    | staging (clean) |   | dashboards / BI |
+ | SaaS tools|--->| raw   |--->| core entities   |-->| product APIs    |
+ | files, IoT|--->| (as-is|    | metrics (marts) |   | feature tables  |
+ +-----------+    | copy) |    +-----------------+   | AI retrieval    |
+                  +-------+      tests + lineage     +-----------------+
+```
+
+### Ingest
+
+Pull from the product database, SaaS tools (billing, CRM, support) and files. Principles:
+
+- **Land raw data unchanged**, with load timestamps. If a transformation is wrong, you replay from raw instead of re-extracting from a source that may have changed.
+- **Prefer incremental loads** with a cursor (updated-at or a log position) over full reloads, and run a periodic full comparison to catch drift.
+- **Make loads idempotent**, so re-running a failed job does not duplicate rows. Use keys and upserts.
+- **Capture deletes.** A table that only receives inserts and updates will quietly keep deleted rows.
+- **Use a managed connector for common SaaS sources** if it saves you writing and maintaining API code; write your own for the unusual ones.
+- **Read from a replica or an export**, not the production primary, when queries are heavy.
+
+For streaming sources such as device telemetry, the same rules apply with a durable buffer in front; see [IoT telemetry pipeline architecture](/insights/iot-telemetry-pipeline-architecture).
+
+### Storage
+
+The right storage depends on volume and query shape, not fashion.
+
+| Option | Fits when |
+| --- | --- |
+| Postgres (possibly a separate analytics instance) | Modest data volume and concurrency, a team that already knows it |
+| Cloud warehouse | Larger data, many analysts, heavy aggregation, separate storage and compute |
+| Object storage with files (Parquet) | Cheap archive of raw data, data science workloads, a path to a lakehouse later |
+
+We recommend starting with the simplest option that meets today's needs, with raw data also archived in object storage. Moving from Postgres to a warehouse later is routine if you modelled in layers and kept raw data. The reverse, unwinding a stack you did not need, is harder. Do not estimate thresholds from a blog post: measure your own data size and query times.
+
+### Modelling
+
+Model in layers, each with a clear job:
+
+1. **Staging.** One cleaned table per source table: consistent names, types, time zones and keys.
+2. **Core entities.** Customers, orders, subscriptions, devices: the nouns of the business, joined across sources.
+3. **Marts and metrics.** Business-ready tables for specific uses, with metric definitions in one place.
+
+Put each definition in one place. "Active customer" should be defined once, in code, with a name and a description. When two dashboards disagree, the first question is whether they use the same definition, so make that checkable.
+
+Write transformations as version-controlled SQL (dbt is a common tool for this) with code review, not as queries pasted into a BI tool.
+
+### Serving
+
+Different consumers need different shapes:
+
+- **Analysts and dashboards** query marts through a BI tool.
+- **Product features** need an API or a table the application can read with low latency. Do not point an app at an analytical warehouse for per-request reads.
+- **Machine learning and AI** need feature tables and, for retrieval, documents prepared for indexing; see [RAG architecture that doesn't hallucinate](/insights/rag-architecture-that-doesnt-hallucinate).
+
+Control access by role, mask personal data in layers where people do not need it, and keep sensitive columns out of marts by default.
+
+## Quality, lineage and observability
+
+A broken source is not noticed until a number looks wrong in a meeting. Automate the noticing:
+
+- **Freshness tests**: this table updated in the last day.
+- **Volume tests**: row counts are within a sane range.
+- **Key tests**: IDs are unique and not null; foreign keys resolve.
+- **Value tests**: amounts are not negative, statuses are in the allowed set.
+- **Alerts** go to a channel someone watches, with an owner for each source.
+
+Lineage means being able to answer "where does this number come from?" Transformation tools that build a dependency graph give you this for free; use it, and link dashboards to the models they use. You do not need an enterprise catalogue to start.
+
+## Cost
+
+Data platforms accrue cost quietly. Keep it visible:
+
+- Tag and report storage, compute and tool licences monthly from day one.
+- Prefer incremental models and partitioned tables so queries scan less.
+- Set query and warehouse budgets and alerts.
+- Archive or delete data you will never query, subject to your retention obligations.
+- Count people time. A tool that needs a specialist to run it is not cheap at any licence price.
+
+## Common mistakes
+
+- Building for hypothetical scale and paying for it in complexity.
+- Transforming on the way in, so mistakes cannot be replayed.
+- Metrics defined separately in each dashboard.
+- No owner for each source, so broken pipelines wait for someone to complain.
+- Pointing the product at the warehouse.
+
+## What we'd do
+
+1. List the ten questions first and the decisions behind them.
+2. Land raw data unchanged, idempotently, with deletes captured.
+3. Start on Postgres unless volume clearly says otherwise, and archive raw data to object storage.
+4. Model in staging, core and mart layers in version-controlled SQL.
+5. Add freshness, volume and key tests before adding dashboards.
+6. Define each metric once.
+7. Report platform cost monthly.
+
+If you are weighing the build against other first-version costs, see [how much custom software costs](/insights/how-much-does-custom-software-cost).
+
+## FAQ
+
+### Do we need a data engineer?
+
+Not necessarily at the start. A senior software engineer can build a small platform, if it is kept simple and documented. Hire for it when data work becomes someone's full-time job.
+
+### Warehouse or lakehouse?
+
+For a small team, neither is a requirement. Follow your volume and use cases, and keep raw data in open formats so the choice stays reversible.
+
+### Should we use ETL or ELT?
+
+ELT is the usual default: load raw data first and transform inside the store. It keeps raw data replayable and puts logic in reviewable SQL.
+
+### How do we prevent dashboard disagreements?
+
+Define metrics once in the modelling layer, have dashboards read only from marts, and test the definitions.
+
+## Work with us
+
+ESARC designs and builds data platforms for small teams. [Book a free 30-minute call](/contact) or see our [services and pricing](/services).

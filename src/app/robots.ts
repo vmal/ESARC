@@ -11,6 +11,24 @@ const SITE_URL = 'https://esarc.dev'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      // AI search and assistant crawlers are welcome: we want to be cited.
+      {
+        userAgent: [
+          'GPTBot',
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'ClaudeBot',
+          'Claude-SearchBot',
+          'Claude-User',
+          'PerplexityBot',
+          'Perplexity-User',
+          'Google-Extended',
+          'Applebot-Extended',
+          'CCBot',
+        ],
+        allow: '/',
+        disallow: ['/api/'],
+      },
       {
         userAgent: '*',
         allow: '/',
