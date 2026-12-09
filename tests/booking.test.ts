@@ -4,7 +4,9 @@ import test from 'node:test'
 import { buildIcs, generateSlots, isOfferedSlot } from '../src/lib/booking'
 
 const cfg = {
-  timeZone: 'America/Vancouver',
+  // A zone that still observes DST, so these tests check the DST logic
+  // regardless of tzdata (BC moved to permanent UTC-7 on 2026-11-01).
+  timeZone: 'America/Los_Angeles',
   days: [1, 2, 3, 4, 5],
   startHour: 9,
   endHour: 16,
