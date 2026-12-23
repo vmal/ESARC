@@ -179,7 +179,7 @@ const steps = [
   },
   {
     title: 'Build in weekly cycles',
-    body: 'AI agents write the code in parallel and a partner reviews every change. You see working software on staging twice a week.',
+    body: 'AI agents draft code and tests; a senior partner reviews what merges. You see working software in weekly staging demos.',
   },
   {
     title: 'Launch with monitoring',
@@ -245,7 +245,7 @@ const faq: Array<{
   },
   {
     q: 'Who is on the team?',
-    a: 'ESARC is led by principal AI engineers Vaibhav Malhotra (founder and partner) and Bhimesh Chauhan (partner). Senior engineers run every project, AI agents write code in parallel, and a partner reviews every change before it ships.',
+    a: 'ESARC is led by principal AI engineers Vaibhav Malhotra (founder and partner) and Bhimesh Chauhan (partner). Senior engineers run every project, AI agents draft code and tests, and a senior partner reviews what merges.',
     link: { href: '/about', label: 'Meet the partners' },
   },
   {
@@ -266,15 +266,15 @@ const faq: Array<{
   },
   {
     q: 'How do you keep AI-written code safe?',
-    a: 'Agents draft the code, the tests and the checks. A senior partner reads every diff before it merges. AI features ship with evals in CI, tracing and cost limits, and agents never hold production credentials.',
+    a: 'Agents draft the code, the tests and the checks. A senior partner reviews what merges. AI features ship with evals in CI, tracing and cost limits.',
   },
   {
     q: 'Who owns the IP?',
-    a: 'You do. Standard work-for-hire, signed before the first pull request. Code, prompts, evals and anything we fine-tune on your data are all yours.',
+    a: 'You do. Code, prompts, evals and anything we fine-tune on your data are all yours.',
   },
   {
     q: 'Where does the code live?',
-    a: 'In your repositories, from day one. Agents work through scoped access to your repo, and agents never hold production credentials.',
+    a: 'In your repositories, from day one. Agents work through scoped access to your repo.',
   },
   {
     q: 'What models do you use?',
@@ -282,7 +282,7 @@ const faq: Array<{
   },
   {
     q: 'What about security and compliance?',
-    a: 'We sign MSAs, NDAs and BAAs where applicable, and run regulated work inside your environment.',
+    a: 'We work under your MSA or NDA and, where needed, a data-processing agreement. We run regulated work inside your environment.',
   },
   {
     q: 'What time zone do you work in?',
@@ -294,7 +294,7 @@ const faq: Array<{
   },
   {
     q: 'What if it doesn’t work out?',
-    a: "Discovery is one week, so there is little to unwind. Sprints have a week-two checkpoint where either side can stop. Retainers are month to month with 6 weeks' notice.",
+    a: "Discovery is one week, so there is little to unwind. Retainers are month to month with 6 weeks' notice.",
   },
 ]
 

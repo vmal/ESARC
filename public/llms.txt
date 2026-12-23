@@ -1,6 +1,6 @@
 # ESARC
 
-> We use AI to move fast. Senior engineers make it right. ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building production software, AI and device products for startups and small teams across North America. Agent-built, partner-reviewed: AI agents write the code in parallel, and a partner reviews every change before it ships.
+> We use AI to move fast. Senior engineers make it right. ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building production software, AI and device products for startups and small teams across North America. Agent-built, partner-reviewed: AI agents draft code and tests; a senior partner reviews what merges.
 
 Last updated: 2026-11-02
 
@@ -28,8 +28,8 @@ ESARC is Vaibhav Malhotra (founder and partner, principal AI engineer) and Bhime
 
 ## Selected work
 
-- [Stuf Storage: Sidney voice agent](https://esarc.dev/work/stuf-sidney-ai): Voice agent for self-storage sales calls. 150+ qualified leads at the industry's biggest trade show, 90% better lead-to-customer conversion, +25% demo success, 60% fewer fallback prompts.
-- [Scrubs Co-Pilot](https://esarc.dev/work/scrubs-co-pilot): Structured clinical notes from recorded visits. 60% less time finishing documentation and 85% better documentation accuracy.
+- [Stuf Storage: Sidney voice agent](https://esarc.dev/work/stuf-sidney-ai): Voice agent for self-storage sales calls. 150+ qualified leads at the industry's biggest trade show, +25% demo success, 60% fewer fallback prompts.
+- [Scrubs Co-Pilot](https://esarc.dev/work/scrubs-co-pilot): Structured clinical notes from recorded visits. 100+ monthly active users within three months of launch.
 - [Wrangle](https://esarc.dev/work/wrangle): Consumer travel app built from zero by ESARC: mobile app, API and AI photo pipeline. Bhimesh Chauhan leads the build.
 - [MyMethod](https://esarc.dev/work/mymethod): Multi-tenant voice agents on Vapi, with eval-gated releases and call transcripts in Supabase.
 - [Springhouse](https://esarc.dev/work/springhouse): Multi-agent meal-planning backend on Pydantic AI, FastAPI and Postgres.
@@ -57,7 +57,7 @@ ESARC is Vaibhav Malhotra (founder and partner, principal AI engineer) and Bhime
 ## About
 
 - [About ESARC](https://esarc.dev/about): The partners, how we work, and the rules we don't bend on.
-- [Canada](https://esarc.dev/canada): Based in Vancouver, working with clients across North America. Some R&D-shaped work may qualify for Canada's SR&ED tax credit; we'll tell you early if yours might. We don't promise a number.
+- [Canada](https://esarc.dev/canada): Based in Vancouver, working with clients across North America. If you are a Canadian taxpayer, some R&D work may be eligible for SR&ED. We are not tax advisers; please confirm with your accountant. We don't promise a refund amount.
 
 ## Contact
 

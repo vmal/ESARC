@@ -12,10 +12,13 @@ type Group = {
   client: string
   what: string
   figures: Array<{ value: string; label: string }>
-  note?: string
 }
 
-/** Published figures only, worded as on the case studies. */
+/**
+ * Hard-coded approved figures, worded as on the live case-study pages:
+ * src/app/work/stuf-sidney-ai/page.mdx and src/app/work/scrubs-co-pilot/page.mdx.
+ * Do not read from the draft markdown in src/content/case-studies.
+ */
 const groups: Array<Group> = [
   {
     href: '/work/stuf-sidney-ai',
@@ -26,12 +29,9 @@ const groups: Array<Group> = [
         value: '150+',
         label: 'qualified leads at the industry’s biggest trade show',
       },
-      {
-        value: '90%',
-        label: 'better conversion of leads into customers',
-      },
+      { value: '+25%', label: 'demo success' },
+      { value: '60%', label: 'fewer fallback prompts' },
     ],
-    note: 'Also published: +25% demo success and 60% fewer fallback prompts.',
   },
   {
     href: '/work/scrubs-co-pilot',
@@ -39,10 +39,9 @@ const groups: Array<Group> = [
     what: 'Structured doctor notes from recorded visits',
     figures: [
       {
-        value: '60%',
-        label: 'less time spent finishing documentation',
+        value: '100+',
+        label: 'monthly active users within three months of launch',
       },
-      { value: '85%', label: 'better documentation accuracy' },
     ],
   },
 ]
@@ -59,7 +58,7 @@ export function Results() {
             invert
             className="[&>div]:text-white [&>p:first-child]:text-white"
           >
-            <p>Figures from our published case studies.</p>
+            <p>Figures our partners have confirmed.</p>
           </SectionHeader>
         </FadeIn>
         <FadeInStagger faster className="mt-12">
@@ -93,9 +92,6 @@ export function Results() {
                         </div>
                       ))}
                     </dl>
-                    {g.note && (
-                      <p className="mt-6 text-sm text-neutral-600">{g.note}</p>
-                    )}
                     <Link
                       href={g.href}
                       className="mt-auto inline-flex pt-6 text-sm font-semibold text-neutral-950 underline decoration-neutral-950/30 underline-offset-4 hover:decoration-neutral-950"

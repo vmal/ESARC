@@ -16,7 +16,7 @@ ESARC is led by its partners:
 - Vaibhav Malhotra, founder, partner and principal AI engineer. He has built production systems at Meta and Amazon and for startups including Stuf Storage, Springhouse, MyMethod and Scrubs Co-Pilot: voice agents, RAG over clinical notes, agent memory, backends and eval loops. LinkedIn: https://www.linkedin.com/in/mvaibhav/
 - Bhimesh Chauhan, partner and principal engineer. Electrical engineering degree (Iowa State). He co-founded Scrubs Co-Pilot, led an IoT and cloud platform for hundreds of smart kiosks at KitchenMate / MicroMart (Modbus RS485 hardware integration, telemetry and control, PCI payments), led AI data pipelines at BenchSci, built personalization and NLP at Preply, partner integrations at DataRobot, and an aeroponics control and monitoring app with growth-prediction models at Nebullam. He leads the build of Wrangle, a consumer travel app ESARC is building from zero. LinkedIn: https://www.linkedin.com/in/bhimeshchauhan/
 
-How we work: agent-built, partner-reviewed. AI agents draft, test and check the work in parallel. A senior partner sets direction, reads every diff and owns the call. Nothing merges until a partner has reviewed it. The result is a production system you can run, not a vibe-coded prototype.
+How we work: agent-built, partner-reviewed. AI agents draft, test and check the work in parallel. A senior partner sets direction, reviews what merges and owns the call. The result is a production system you can run, not a vibe-coded prototype.
 
 Where we are: Vancouver, Canada, on Pacific time. We work remotely with clients across North America.
 
@@ -50,18 +50,18 @@ Every engagement follows the same ladder. Each step can be the last one.
 How an engagement runs:
 1. Free call.
 2. Discovery week.
-3. Build in weekly cycles, with staging demos twice a week.
+3. Build in weekly cycles, with weekly staging demos.
 4. Launch with monitoring: tracing, eval dashboards, cost alerts and a runbook.
 5. Hand over to your team, or keep going with us on a monthly retainer.
 
 Common questions:
 - What does it cost? Discovery week is $2,500. A 4-week pilot is $18K-$24K and a 6-week MVP is $32K-$45K, fixed price. Retainers are $5K, $11K or $19K per month.
 - Where are you based? Vancouver, Canada. We work on Pacific time, remotely with clients across North America.
-- Who is on the team? Senior engineers led by partners Vaibhav Malhotra and Bhimesh Chauhan, with AI agents doing the drafting. A partner reviews every change.
-- Where does the code live? In your repositories. Agents never hold production credentials.
-- How do you keep AI-written code safe? Agents draft and test; a senior partner reads every diff before it merges, and evals run before release.
-- What if it doesn't work out? Discovery is one week. Sprints have a week-two checkpoint. Retainers are month to month with 6 weeks' notice.
-- Security? We sign MSAs, NDAs and BAAs where applicable, and run regulated work inside your environment.
+- Who is on the team? Senior engineers led by partners Vaibhav Malhotra and Bhimesh Chauhan, with AI agents doing the drafting. A senior partner reviews what merges.
+- Where does the code live? In your repositories.
+- How do you keep AI-written code safe? Agents draft and test; a senior partner reviews what merges, and evals run before release.
+- What if it doesn't work out? Discovery is one week. Retainers are month to month with 6 weeks' notice.
+- Security? We work under your MSA or NDA and, where needed, a data-processing agreement. We run regulated work inside your environment.
 
 ROI calculator: https://esarc.dev/roi estimates whether one workflow is worth automating. The estimate uses your numbers, not our prices.
 
@@ -70,7 +70,7 @@ ROI calculator: https://esarc.dev/roi estimates whether one workflow is worth au
 ## Canada
 URL: https://esarc.dev/canada
 
-ESARC is based in Vancouver and works remotely with clients across North America. Some R&D-shaped work may qualify for Canada's SR&ED tax credit; we'll tell you early if yours might. We don't promise a number.
+ESARC is based in Vancouver and works remotely with clients across North America. If you are a Canadian taxpayer, some R&D work may be eligible for SR&ED. We are not tax advisers; please confirm with your accountant. We don't promise a refund amount.
 
 ---
 
@@ -93,10 +93,10 @@ Pricing for every solution is the same published ladder: discovery week $2,500 (
 ## Selected work
 URL: https://esarc.dev/work
 
-Some of this was ESARC client work and some was the partners' earlier employment. Numbers appear only where they're approved.
+Some of this was ESARC client work and some was the partners' earlier employment.
 
-- Stuf Storage, Sidney voice agent (https://esarc.dev/work/stuf-sidney-ai). A voice agent that handles inbound sales calls, qualifies leads and books tours for self-storage operators, plus an internal tool that mines archived sales calls. Results: 150+ qualified leads at the industry's biggest trade show, 90% better conversion of leads into customers, +25% demo success and 60% fewer fallback prompts.
-- Scrubs Co-Pilot (https://esarc.dev/work/scrubs-co-pilot). Records a clinical visit, transcribes it and produces a structured note a clinician reviews and signs. Results: 60% less time spent finishing documentation and 85% better documentation accuracy.
+- Stuf Storage, Sidney voice agent (https://esarc.dev/work/stuf-sidney-ai). A voice agent that handles inbound sales calls, qualifies leads and books tours for self-storage operators, plus an internal tool that mines archived sales calls. Results: 150+ qualified leads at the industry's biggest trade show, +25% demo success and 60% fewer fallback prompts.
+- Scrubs Co-Pilot (https://esarc.dev/work/scrubs-co-pilot). Records a clinical visit, transcribes it and produces a structured note a clinician reviews and signs. Results: 100+ monthly active users within three months of launch.
 - Wrangle (https://esarc.dev/work/wrangle). A consumer mobile app that turns camera-roll photos into short travel guides. Built from zero by ESARC: Expo and React Native app, NestJS API and a Python AI photo pipeline.
 - MyMethod (https://esarc.dev/work/mymethod). Multi-tenant voice agents on Vapi with an eval harness that gates releases and a transcript pipeline into Supabase.
 - Springhouse (https://esarc.dev/work/springhouse). A multi-agent meal-planning backend on Pydantic AI, FastAPI and Postgres, with deterministic nutrition math and a typed recipe corpus.
@@ -139,7 +139,7 @@ Q: What does ESARC do?
 A: ESARC is a senior software, AI and robotics engineering studio in Vancouver, Canada, building software products, device and IoT software, AI agents and voice agents, search over company data (RAG), and evals and monitoring, for startups and small teams across North America.
 
 Q: Is ESARC an AI software development agency?
-A: Yes. Two senior partners lead every project; AI agents write code in parallel and a partner reviews every change before it ships.
+A: Yes. Two senior partners lead every project; AI agents draft code and tests; a senior partner reviews what merges.
 
 Q: Does ESARC build robotics or IoT software?
 A: Yes. See Bhimesh Chauhan's background above: electrical engineering, a smart-kiosk IoT platform with Modbus RS485 integration, and aeroponics firmware monitoring.

@@ -25,7 +25,7 @@ const featured: Array<Item> = [
     kind: 'Voice agent',
     title: 'Sidney, a voice agent that handles sales calls',
     outcome:
-      '150+ qualified leads at the industry’s biggest trade show and 90% better conversion of leads into customers.',
+      '150+ qualified leads at the industry’s biggest trade show, +25% demo success and 60% fewer fallback prompts.',
     status: 'Shipped',
     tags: ['AI agents', 'OpenAI', 'ElevenLabs', 'AWS'],
   },
@@ -34,7 +34,7 @@ const featured: Array<Item> = [
     client: 'Scrubs Co-Pilot',
     kind: 'Clinical documentation',
     title: 'Structured doctor notes from recorded visits',
-    outcome: 'Clinicians spent 60% less time finishing their documentation.',
+    outcome: '100+ monthly active users within three months of launch.',
     status: 'Shipped',
     tags: ['RAG', 'Whisper', 'Next.js', 'Azure'],
   },

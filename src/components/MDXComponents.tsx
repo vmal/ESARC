@@ -2,6 +2,7 @@ import clsx from 'clsx'
 
 import { Blockquote } from '@/components/Blockquote'
 import { Border } from '@/components/Border'
+import { ImageReveal } from '@/components/ImageReveal'
 import { GrayscaleTransitionImage } from '@/components/GrayscaleTransitionImage'
 import { StatList, StatListItem } from '@/components/StatList'
 import { TagList, TagListItem } from '@/components/TagList'
@@ -18,7 +19,7 @@ export const MDXComponents = {
     ...props
   }: React.ComponentPropsWithoutRef<typeof GrayscaleTransitionImage>) {
     return (
-      <div
+      <ImageReveal
         className={clsx(
           'group isolate my-10 overflow-hidden rounded-4xl bg-neutral-100 max-sm:-mx-6',
           className,
@@ -29,7 +30,7 @@ export const MDXComponents = {
           sizes="(min-width: 768px) 42rem, 100vw"
           className="aspect-[16/10] w-full object-cover"
         />
-      </div>
+      </ImageReveal>
     )
   },
   // Scrollable code must be keyboard-reachable (WCAG 2.1.1).

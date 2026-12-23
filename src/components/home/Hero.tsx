@@ -167,12 +167,12 @@ export function HomeHero() {
             <p className="text-base text-neutral-700 sm:text-lg lg:text-xl">
               ESARC is a senior engineering studio in Vancouver. We build
               software products, AI systems and robotics for startups and small
-              teams across North America. Agents write code in parallel; a
-              partner reviews every change before it ships. You get a system you
-              can run, not a prototype.
+              teams across North America. AI agents draft code and tests; a
+              senior partner reviews what merges. You get a system you can run,
+              not a prototype.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Button href={siteConfig.bookingUrl}>
+              <Button href={siteConfig.bookingUrl} magnetic>
                 {siteConfig.bookingLabel}
               </Button>
               <Link

@@ -18,6 +18,7 @@ import { Container } from '@/components/Container'
 import { Footer } from '@/components/Footer'
 import { GridPattern } from '@/components/GridPattern'
 import { Logo } from '@/components/Logo'
+import { Roll } from '@/components/Roll'
 import { SocialMedia } from '@/components/SocialMedia'
 import { siteConfig } from '@/config/site'
 
@@ -99,7 +100,7 @@ function Header({
                         : 'text-neutral-950 hover:text-neutral-600',
                     )}
                   >
-                    {item.title}
+                    <Roll>{item.title}</Roll>
                   </Link>
                 </li>
               ))}
@@ -108,6 +109,7 @@ function Header({
           <Button
             href={siteConfig.bookingUrl}
             invert={invert}
+            magnetic
             className="whitespace-nowrap max-[379px]:px-4"
           >
             <span className="min-[380px]:hidden">Book a call</span>

@@ -13,7 +13,7 @@ import { SpotlightCard } from '@/components/SpotlightCard'
 import { partners } from '@/lib/partners'
 
 const description =
-  'ESARC is a senior software, AI and robotics engineering studio in Vancouver, led by Vaibhav Malhotra and Bhimesh Chauhan. AI agents write the code in parallel; a partner reviews every change before it ships.'
+  'ESARC is a senior software, AI and robotics engineering studio in Vancouver, led by Vaibhav Malhotra and Bhimesh Chauhan. AI agents draft code and tests; a senior partner reviews what merges.'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -129,7 +129,7 @@ const principles = [
   {
     num: '02',
     title: 'Agent-built, partner-reviewed',
-    body: 'Agents draft, test and check the work quickly. A senior partner sets direction, reads every diff and owns the call, so what ships is reviewed, tested and built to last.',
+    body: 'Agents draft, test and check the work quickly. A senior partner sets direction, reviews what merges and owns the call, so what ships is reviewed, tested and built to last.',
   },
   {
     num: '03',
@@ -268,8 +268,7 @@ export default function About() {
           ESARC is a senior engineering studio in Vancouver, led by partners
           Vaibhav Malhotra and Bhimesh Chauhan. We build software, AI and
           robotics products for startups and small teams across North America.
-          AI agents write the code in parallel; a partner reviews every change
-          before it ships.
+          AI agents draft code and tests; a senior partner reviews what merges.
         </p>
       </PageIntro>
 
