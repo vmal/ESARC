@@ -88,7 +88,7 @@ export const engagementGroups: Array<EngagementGroup> = [
         includes: [
           'One workflow in production',
           'Evals and tracing from day one',
-          'Twice-weekly staging demos',
+          'Weekly staging demos',
         ],
       },
       {
@@ -152,7 +152,7 @@ export const engagementGroups: Array<EngagementGroup> = [
         },
         bestFor: 'A live product that needs features shipped every week.',
         includes: [
-          'Weekly roadmap and Friday demos',
+          'Weekly roadmap and weekly staging demos',
           'Features, AI work, infra and fixes',
           'Evals, monitoring and cost tracking',
         ],

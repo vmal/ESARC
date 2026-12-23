@@ -34,6 +34,24 @@ export default function TermsOfUse() {
           <div className="max-w-3xl space-y-8 text-base text-neutral-600">
             <section>
               <h2 className="font-display text-xl font-semibold text-neutral-950">
+                About this site
+              </h2>
+              <p className="mt-4">
+                The content on this website is informational and is provided
+                without warranty of any kind.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-semibold text-neutral-950">
+                Engagements
+              </h2>
+              <p className="mt-4">
+                Work with ESARC is governed by a separate written agreement
+                between you and ESARC.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-xl font-semibold text-neutral-950">
                 Authorized use
               </h2>
               <p className="mt-4">
@@ -74,6 +92,7 @@ export default function TermsOfUse() {
                 needed.
               </p>
             </section>
+            <p className="text-sm">Last updated: 2026-12-23</p>
           </div>
         </FadeIn>
       </Container>

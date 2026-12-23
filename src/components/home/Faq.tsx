@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: 'Is ESARC an AI software development agency?',
-    a: 'Yes. ESARC is an AI and software development agency run by two senior partners. AI agents write code in parallel and a partner reviews every change before it ships, so projects move in weeks and end in a production system you can run.',
+    a: 'Yes. ESARC is an AI and software development agency run by two senior partners. AI agents draft code and tests and a senior partner reviews what merges, so projects move in weeks and end in a production system you can run.',
   },
   {
     q: 'Does ESARC build robotics or IoT software?',
@@ -27,7 +27,7 @@ export const faqs = [
   },
   {
     q: 'Where is ESARC based and who does it work with?',
-    a: 'ESARC is based in Vancouver, BC and works remotely on Pacific time with startups and small teams in the United States and Canada. We invoice in USD, and some R&D work may qualify for Canada’s SR&ED tax credit.',
+    a: 'ESARC is based in Vancouver, BC and works remotely on Pacific time with startups and small teams in the United States and Canada. We invoice in USD. If you are a Canadian taxpayer, some R&D work may be eligible for SR&ED. We are not tax advisers; please confirm with your accountant. We don’t promise a refund amount.',
   },
   {
     q: 'How do I start a project with ESARC?',

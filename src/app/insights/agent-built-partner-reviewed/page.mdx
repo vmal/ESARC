@@ -91,7 +91,7 @@ When the product itself uses a model, ordinary tests are not enough, because mod
 Process is not enough; set the blast radius too.
 
 - **Scoped repository access.** Agents work through limited access to the repo, on branches, with no ability to push to the main line.
-- **No production credentials.** Agents never hold them. Deploys go through a pipeline a human triggers or approves.
+- **No production credentials.** Agents should not hold them. Deploys go through a pipeline a human triggers or approves.
 - **Secrets stay out of context.** Do not paste keys or customer data into prompts.
 - **Everything is auditable.** Pull requests, CI results and review comments form the record of what changed and why.
 - **Cost limits.** Cap spend per run and per day for any agent that loops.
@@ -124,7 +124,7 @@ It can be, if nobody reviews it. The defence is the same as for any code: review
 
 ### Who owns the code?
 
-The client does. Work-for-hire terms are signed before the first pull request and the code lives in the client's repositories from the start.
+The client does, and the code should live in the client's repositories from the start.
 
 ### Can a small team adopt this without a partner?
 
@@ -132,4 +132,4 @@ Yes. The loop works at any size. The requirement is that someone experienced rea
 
 ## Work with us
 
-This is how every ESARC project runs. [Book a free 30-minute call](/contact) and we will tell you whether it fits what you are building.
+This is our default process. [Book a free 30-minute call](/contact) and we will tell you whether it fits what you are building.

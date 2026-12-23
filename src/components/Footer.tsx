@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
 import { Logo } from '@/components/Logo'
+import { Roll } from '@/components/Roll'
 import { SocialMedia } from '@/components/SocialMedia'
 import { siteConfig } from '@/config/site'
 
@@ -33,7 +34,7 @@ export function Footer() {
                   href={link.href}
                   className="min-h-11 inline-flex items-center px-2 transition hover:text-neutral-950"
                 >
-                  {link.title}
+                  <Roll>{link.title}</Roll>
                 </Link>
               </li>
             ))}

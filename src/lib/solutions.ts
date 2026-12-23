@@ -61,7 +61,7 @@ export const solutions: Array<Solution> = [
       'Senior Vancouver engineers build custom web apps, APIs and internal tools. Agent-built, partner-reviewed, fixed-price sprints, and code you own.',
     h1: 'Custom software development for startups and small teams',
     intro:
-      'ESARC builds web apps, APIs and internal tools from zero to production. AI agents write code in parallel, and a senior partner reviews every change before it ships. You get working software on staging twice a week and the code in your own repository.',
+      'ESARC builds web apps, APIs and internal tools from zero to production. AI agents draft code and tests, and a senior partner reviews what merges. You get working software on staging in weekly demos and the code in your own repository.',
     cardSummary:
       'Web apps, APIs and internal tools built from zero to production, with fixed-price sprints.',
     serviceType: 'Custom software development',
@@ -139,11 +139,11 @@ export const solutions: Array<Solution> = [
       },
       {
         q: 'Who owns the code?',
-        a: 'You do. Work-for-hire terms are signed before the first pull request, and the code lives in your repositories from day one.',
+        a: 'You do. The code lives in your repositories from day one.',
       },
       {
         q: 'Do you use AI to write the code?',
-        a: 'Yes. AI agents draft code, tests and checks in parallel, and a senior partner reviews every diff. Agents never hold production credentials.',
+        a: 'Yes. AI agents draft code, tests and checks in parallel, and a senior partner reviews what merges.',
       },
       {
         q: 'Do you build with a modular monolith or microservices?',

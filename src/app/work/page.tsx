@@ -181,9 +181,9 @@ export default async function Work() {
       <JsonLd data={breadcrumbJsonLd} />
       <PageIntro eyebrow="Work" title="Selected work by the ESARC partners">
         <p>
-          Production systems we&rsquo;ve shipped, with the engineering decisions
-          that mattered. Where a study reads short, the work was real and the
-          details are under NDA. See{' '}
+          Production systems our partners have shipped, with the engineering
+          decisions that mattered. Where a study reads short, the work was real
+          and the details are under NDA. See{' '}
           <Link
             href="/services"
             className="font-semibold text-neutral-950 underline-offset-4 hover:underline"

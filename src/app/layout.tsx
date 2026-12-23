@@ -5,6 +5,7 @@ import Script from 'next/script'
 import { DrawingFrame } from '@/components/DrawingFrame'
 import { JsonLd } from '@/components/JsonLd'
 import { RootLayout } from '@/components/RootLayout'
+import { SheetChange } from '@/components/SheetChange'
 import { isProductionDeploy, siteConfig } from '@/config/site'
 
 import '@/styles/tailwind.css'
@@ -191,10 +192,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     >
       <head>
         <JsonLd data={siteJsonLd} />
+        {/* No-JS visitors: scroll-reveal wrappers render at opacity 0. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className="flex min-h-full flex-col">
         <RootLayout>{children}</RootLayout>
         <DrawingFrame />
+        <SheetChange />
         {cfAnalyticsToken ? (
           <Script
             defer

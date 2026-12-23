@@ -8,7 +8,7 @@ import { PageIntro } from '@/components/PageIntro'
 import { SectionHeader } from '@/components/home/SectionHeader'
 
 const description =
-  'ESARC is a senior software, AI and robotics engineering studio in Vancouver working with US and Canadian teams. USD invoicing, Pacific time, a standard MSA, and SR&ED where the work qualifies.'
+  'ESARC is a senior software, AI and robotics engineering studio in Vancouver working with US and Canadian teams. USD invoicing, Pacific time and a standard MSA.'
 
 export const metadata: Metadata = {
   title: 'Canadian software, AI and robotics engineering for US teams',
@@ -38,7 +38,7 @@ const reasons = [
   {
     eyebrow: '02',
     title: 'SR&ED, where it fits',
-    body: 'Some R&D-shaped work may qualify for Canada’s SR&ED tax credit; we’ll tell you early if yours might. We don’t promise a number.',
+    body: 'If you are a Canadian taxpayer, some R&D work may be eligible for SR&ED. We are not tax advisers; please confirm with your accountant. We don’t promise a refund amount.',
   },
   {
     eyebrow: '03',
@@ -47,13 +47,8 @@ const reasons = [
   },
   {
     eyebrow: '04',
-    title: 'Canadian data, handled early',
-    body: 'If you have Canadian customers, we can run the work in Canadian cloud regions and plan for data residency from the first design, not after legal asks.',
-  },
-  {
-    eyebrow: '05',
     title: 'Simple to contract',
-    body: 'A standard cross-border services agreement. We sign your MSA and NDA, and there is no immigration paperwork.',
+    body: 'A standard cross-border services agreement. We work under your MSA or NDA, and there is no immigration paperwork.',
   },
 ]
 
@@ -96,18 +91,19 @@ const details = [
   },
   {
     label: 'How we invoice',
-    value: 'USD via Stripe or wire. CAD for Canadian clients.',
+    value: 'We invoice US clients in USD.',
   },
   {
     label: 'How we contract',
-    value: 'Your MSA or ours. NDAs and BAAs where needed.',
+    value: 'Your MSA or NDA and, where needed, a data-processing agreement.',
   },
   {
     label: 'Where the work runs',
-    value: 'Your cloud, your region. Canadian regions on request.',
+    value: 'Your cloud, your region.',
   },
   {
-    label: 'Where we’ve shipped',
+    label:
+      'Where our partners have shipped (some through ESARC, some in earlier roles)',
     value:
       'Meta, Amazon, McGraw Hill, and startups like Stuf Storage and Scrubs Co-Pilot.',
   },
@@ -144,7 +140,7 @@ const serviceJsonLd = {
   serviceType:
     'Software, AI and robotics engineering from Canada for US companies',
   name: 'ESARC Canadian engineering studio',
-  description,
+  description: `${description} If you are a Canadian taxpayer, some R&D work may be eligible for SR&ED. We are not tax advisers; please confirm with your accountant. We don’t promise a refund amount.`,
   provider: { '@id': 'https://esarc.dev/#org' },
   areaServed: [
     { '@type': 'Country', name: 'United States' },

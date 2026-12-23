@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ImageReveal } from '@/components/ImageReveal'
 import { FadeIn } from '@/components/FadeIn'
 import { Container } from '@/components/Container'
 import { SectionHeader } from '@/components/home/SectionHeader'
@@ -24,7 +25,7 @@ export function Partners() {
           return (
             <li key={partner.name}>
               <FadeIn className="grid h-full grid-cols-[6rem_1fr] gap-x-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-neutral-950/5 sm:grid-cols-[8rem_1fr]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blueprint">
+                <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blueprint">
                   <Image
                     src={partner.image}
                     alt={`Portrait of ${partner.name}`}
@@ -32,7 +33,7 @@ export function Partners() {
                     sizes="8rem"
                     className="object-cover grayscale"
                   />
-                </div>
+                </ImageReveal>
                 <div>
                   <h3 className="font-display text-xl font-semibold text-neutral-950">
                     {partner.name}

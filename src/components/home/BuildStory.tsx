@@ -52,9 +52,9 @@ const steps = [
   {
     name: 'Review',
     at: 0.78,
-    body: 'A senior partner reads every diff and owns the call.',
+    body: 'A senior partner reviews what merges and owns the call.',
     points: [
-      'Every diff read before it ships',
+      'Reviewed before it ships',
       'Evals catch a model change that would quietly break things',
       'Tracing shows what the system actually did',
       'Spending limits keep AI costs in bounds',
@@ -75,7 +75,7 @@ const steps = [
 
 const spec: Array<[string, string]> = [
   ['Method', 'Agent-drafted, partner-reviewed'],
-  ['Review', 'Every diff, by a senior partner'],
+  ['Review', 'What merges, by a senior partner'],
   ['Delivery', 'Weekly staging demos'],
   ['Handoff', 'Code, evals and a runbook'],
 ]
